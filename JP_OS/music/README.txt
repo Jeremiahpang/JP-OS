@@ -1,0 +1,1 @@
+Put public audio files in this folder (MP3, WAV, OGG, M4A, FLAC, AAC, OPUS).\nThen add each filename to ../media.json under the music array.\nFiles in this folder are served to every visitor when you deploy/upload the website.\n

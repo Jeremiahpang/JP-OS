@@ -1,0 +1,27 @@
+JP.OS PUBLIC MEDIA — QUICK GUIDE
+
+All files placed in these folders and listed in media.json are public to every visitor.
+
+1) MUSIC
+   - Copy MP3/WAV/OGG/M4A/MP4/M4V etc. into the music folder.
+   - Edit media.json and add an entry:
+       {"file":"my-song.mp4","name":"My Song"}
+     inside the "music" array.
+
+2) PICTURES
+   - Copy JPG/PNG/WEBP etc. into the pictures folder.
+   - Edit media.json and add an entry:
+       {"file":"my-photo.jpg","name":"My Photo","category":"Illustration"}
+     inside the "pictures" array.
+
+3) Upload/deploy the entire website folder, including media.json, music, and pictures.
+   The browser cannot automatically list folder contents on a normal static website,
+   so media.json is the small index that tells JP.OS which files to show.
+
+IMPORTANT:
+- Public files can be downloaded by visitors. Only upload files you have permission to share.
+- Keep filenames simple; avoid #, ?, and unusual symbols.
+- Test the website from its hosted URL or a local web server. fetch(media.json) may not work
+  when opening index.html directly as file://.
+
+MP4 NOTE: MP4 files are added to the music playlist and played as audio. This works when the MP4 contains an audio track and the browser supports its audio codec (commonly AAC). Video-only MP4 files will not produce sound.

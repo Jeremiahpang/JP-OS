@@ -1,0 +1,757 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Special+Elite&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#d4d7da;font-family:'IBM Plex Mono',monospace;font-size:11px;overflow:hidden}.system-bar{height:30px;background:linear-gradient(#e7edf1,#aeb8c2);border-bottom:1px solid #53606d;color:#29333d;display:flex;align-items:center;padding:0 10px;gap:24px;position:relative;z-index:1000;box-shadow:0 1px 5px #000}.brand{font-weight:600;white-space:nowrap}.brand span{font-size:9px;color:#687681}.system-menu{display:flex;height:100%;gap:3px}.system-menu button{border:0;background:transparent;padding:0 9px;color:#394550;font:inherit}.system-menu button:hover{background:#d4dce4}.system-status{margin-left:auto;font-size:9px;display:flex;gap:16px;align-items:center;white-space:nowrap}.system-status i{width:5px;height:5px;background:#67b4d2;border-radius:50%;box-shadow:0 0 5px #67b4d2}
+.desktop{height:calc(100vh - 30px);position:relative;overflow:hidden;background:#030303;background-image:radial-gradient(#242424 .7px,transparent .7px);background-size:4px 4px}.terminal-label{position:absolute;top:14px;left:48px;color:#8aa3b8;font-size:9px;line-height:1.55;z-index:1}.cursor{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}.side-code{position:absolute;right:2%;top:8%;font-size:8px;line-height:1.7;color:#bfc3c7;text-align:right}
+.window{position:absolute;background:#c3cbd3;color:#202932;border:1px solid #202831;box-shadow:2px 3px 8px #000, inset 1px 1px #fff;z-index:3;min-width:220px}.window:before{content:"";position:absolute;inset:2px;border:1px solid #edf2f5;pointer-events:none;z-index:0}.titlebar{height:27px;background:linear-gradient(180deg,#f3f6f8 0%,#aeb9c4 48%,#71808d 52%,#cbd2d9 100%);border-bottom:1px solid #46515c;display:flex;align-items:center;justify-content:space-between;padding:2px 4px 2px 8px;font-size:10px;font-weight:600;text-shadow:0 1px #fff;cursor:grab;position:relative;z-index:1;user-select:none}.titlebar:active{cursor:grabbing}.win-controls{display:flex;gap:3px}.win-controls button{width:15px;height:15px;border-radius:50%;border:1px solid #4d5964;background:linear-gradient(#fff,#8d9aa6);box-shadow:inset 1px 1px #fff;color:#34404a;font:bold 10px Arial;padding:0;line-height:12px}.win-controls .close{background:linear-gradient(#fff,#9eabb6)}.window.minimized{display:none}.window.maximized{left:5px!important;top:5px!important;width:calc(100% - 10px)!important;height:calc(100% - 55px)!important;right:auto!important;bottom:auto!important;overflow:auto}
+.profile-window{z-index:6}.profile-card{margin:8px;background:linear-gradient(135deg,#fff,#d4d8da);border:4px ridge #929ca5;box-shadow:inset 0 0 10px #fff;padding:12px 10px 8px;position:relative;border-radius:8px}.chain{position:absolute;top:-23px;left:35%;font-size:34px;color:#d8dce0;text-shadow:2px 2px 2px #333;letter-spacing:3px}.profile-inner{display:flex;gap:12px;align-items:center;border:1px solid #aeb4b8;background:linear-gradient(#f5f5f4,#d8d9d9);padding:12px 8px}.avatar{width:116px;height:130px;border:3px ridge #aab1b6;overflow:hidden;flex:none;background:#111}.avatar img{width:100%;height:100%;object-fit:cover}.profile-copy{min-width:0;flex:1;font-family:'Special Elite',serif;color:#3b4248}.profile-copy small{float:right;font:8px 'IBM Plex Mono'}.profile-copy h1{font-size:24px;font-style:italic;margin:12px 0 0;white-space:nowrap}.profile-copy p{margin:0 0 10px;font-size:11px}.profile-copy hr{border:0;border-top:1px dotted #81898e;margin:7px 0}.profile-copy span{font-size:10px}.profile-links{display:flex;justify-content:space-between;margin-top:8px}.profile-links a{color:#394c5d}.profile-stars{text-align:center;color:#6b7074;letter-spacing:4px;font-size:11px;padding-top:7px}
+.community-window{z-index:5}.window-toolbar{display:flex;align-items:center;gap:5px;padding:8px;background:#b8c1ca;border-bottom:1px solid #87939e;font-size:8px}.window-toolbar b{margin-right:auto}.window-toolbar button,.classic-button{border:1px solid #6f7c88;background:linear-gradient(#fff,#b9c3cc);padding:5px 7px;font:9px 'IBM Plex Mono';box-shadow:inset 1px 1px white}.feed{height:330px;overflow:auto;padding:7px;background:#8e989f}.feed article{background:#dce1e4;border:1px solid #56616b;padding:6px;margin-bottom:8px;box-shadow:1px 2px 2px #566}.feed img{width:100%;height:125px;object-fit:cover;display:block;margin-bottom:5px}.feed b,.feed small{display:block}.feed small{font-size:8px;color:#68727b;margin-top:3px}
+.sketch-window{z-index:4}.toolbar{height:30px;background:#c4cbd1;border-bottom:1px solid #8b969f;display:flex;align-items:center;gap:5px;padding:3px}.toolbar button{border:1px solid #88939c;background:linear-gradient(#fff,#bac3cb);font:9px 'IBM Plex Mono';padding:4px 7px}.toolbar label{margin-left:auto;font-size:9px}.toolbar input[type=color]{width:24px;height:22px;border:1px solid #78838b;padding:0}.sketch-area{display:flex;background:#25292d;height:290px}.tool-palette{width:58px;background:linear-gradient(90deg,#d9e0e5,#9da8b2);border-right:2px solid #66717b;display:grid;grid-template-columns:1fr 1fr;align-content:start;padding:4px;gap:3px}.tool-palette button{height:30px;background:linear-gradient(#fff,#aab5bf);border:1px solid #68747e;font-size:16px}.tool-palette button.active{background:#8da2b5;box-shadow:inset 1px 1px #4c5964}.tool-palette small{grid-column:span 2;text-align:center;font-size:7px}.sketch-area canvas{background:#fff;margin:12px auto;width:calc(100% - 85px);height:calc(100% - 24px);cursor:crosshair;touch-action:none}
+.works-window{z-index:8}.menu-row{height:21px;background:#cbd2d8;display:flex;align-items:center;padding-left:7px;gap:0;border-bottom:1px solid #9da7af}.menu-row button{border:0;background:transparent;padding:3px 7px;font:10px 'IBM Plex Mono'}.menu-row button:hover{text-decoration:underline}.address-row{height:28px;display:flex;align-items:center;gap:8px;padding:3px 8px;background:#b5c0ca;border-bottom:1px solid #808d98}.address-row code{background:#e8ecef;border:1px inset #8e9aa4;padding:3px 8px;flex:1;font-size:9px}.explorer{display:flex;height:390px;background:#d5dce1}.folder-side{width:150px;flex:none;padding:12px 8px;background:linear-gradient(90deg,#d8dfe4,#b8c2ca);border-right:1px solid #87939c}.folder-side b{display:block;font-size:8px;letter-spacing:1px;margin:0 0 8px}.folder-side button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:5px 4px;font:10px 'IBM Plex Mono'}.folder-side button:hover,.folder-side button.active{background:#e8edf0;border:1px solid #a3adb5}.folder-side hr{border:0;border-top:1px solid #9ca7b0;margin:12px 0}.gallery-pane{flex:1;min-width:0;padding:10px;overflow:auto;background:linear-gradient(#dce2e6,#b7c1c9)}.gallery-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:9px}.gallery-head small{font-size:7px;letter-spacing:2px}.gallery-head h2{font:italic 30px 'Special Elite',serif;margin:3px 0}.upload{background:linear-gradient(#fff,#b8c3cc);border:1px solid #77838d;padding:5px 8px;cursor:pointer}.art-grid{display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));gap:7px}.art-thumb{border:2px solid #edf2f4;outline:1px solid #7d8992;background:#a5afb7;padding:3px;cursor:pointer;min-width:0}.art-thumb img{display:block;width:100%;aspect-ratio:1.05;object-fit:cover}.art-thumb:hover{outline:2px solid #526b80;transform:translateY(-1px)}.art-thumb small{display:block;color:#202b34;font-size:8px;padding:4px 1px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paper-content{padding:18px 20px;background:#e8e8e3;min-height:180px;position:relative;font-family:'Special Elite',serif;font-size:14px;line-height:1.6}.paper-content>small{font:8px 'IBM Plex Mono';letter-spacing:2px;color:#66717a}.paper-content h2{font-size:26px;line-height:1.15;margin:12px 0}.paper-content p{max-width:290px}.stamp{position:absolute;right:18px;bottom:18px;border:2px double #8b5963;color:#8b5963;padding:8px;transform:rotate(-12deg);font:12px 'IBM Plex Mono';text-align:center}.paper-content textarea{display:block;width:100%;height:80px;margin:5px 0;background:#fff;border:1px solid #89939a;font:11px 'IBM Plex Mono';padding:7px}.tiny{font:8px 'IBM Plex Mono';color:#69747c}
+.music-box{display:flex;gap:12px;align-items:center;padding:14px;background:#d5dce1}.vinyl{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#111 0 3px,#292929 4px 5px);color:#e2b9c6;font-size:25px;border:5px solid #a6afb7}.music-box b,.music-box small{display:block;font-size:9px}.music-box small{color:#69737c;margin:5px 0}.music-actions{display:flex;gap:5px}
+.bottom-dock{position:absolute;z-index:80;bottom:0;left:0;right:0;height:27px;background:linear-gradient(#e2e8ed,#aab5bf);border-top:1px solid #4d5964;display:flex;align-items:center;justify-content:center;gap:0;box-shadow:0 -2px 8px #000}.bottom-dock button{height:100%;min-width:75px;border:0;border-right:1px solid #9aa5ae;background:transparent;color:#2e3b46;font:10px 'IBM Plex Mono'}.bottom-dock button:hover{background:#dce3e8}.bottom-dock span{position:absolute;right:12px;font-size:8px;color:#5a6670}
+.lightbox{display:none;position:absolute;inset:0;z-index:200;background:#000e;align-items:center;justify-content:center;flex-direction:column}.lightbox.show{display:flex}.lightbox img{max-width:80vw;max-height:78vh;border:5px ridge #c6d0d8}.lightbox p{color:white}.lightbox button{position:absolute;right:20px;top:20px;font-size:25px;background:#c4cdd5;border:2px outset #fff}
+@media(max-width:850px){.desktop{overflow:auto;min-height:calc(100vh - 30px)}.window{max-width:94vw}.profile-window{top:55px!important;left:3%!important;width:320px!important}.community-window{top:55px!important;right:3%!important;width:220px!important}.sketch-window{top:430px!important;left:2%!important;width:94%!important}.works-window{top:750px!important;left:2%!important;width:96%!important}.explorer{height:420px}.art-grid{grid-template-columns:repeat(3,minmax(80px,1fr))}.about-window,.contact-window,.music-window{top:250px!important;left:5%!important;right:auto!important}.bottom-dock{position:fixed;overflow-x:auto;justify-content:flex-start}.bottom-dock button{min-width:72px}.bottom-dock span{display:none}.system-menu{gap:0}.system-menu button{padding:0 4px;font-size:9px}.system-status{gap:5px;font-size:7px}}
+
+/* V7 Chrome Dream: an original silver, ink and muted-rose art direction */
+.desktop{background-color:#07090c;background-image:radial-gradient(circle at 50% 40%,#1b2028 0,#07090c 48%,#020304 100%)}
+.desktop:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 42%,#c9d6e20b 42.1% 42.3%,transparent 42.4%),radial-gradient(ellipse at 70% 80%,#a7c7d30c,transparent 50%);z-index:0}
+
+.terminal-label{color:#a7c0d3;text-shadow:0 0 8px #9dc6e455;letter-spacing:.3px}
+.desktop-note{position:absolute;top:14px;right:47px;color:#8d9ba7;font-size:8px;letter-spacing:2px;text-align:right;z-index:2}.desktop-note span{display:block;color:#596976;margin-top:5px;font-size:7px}
+.ambient-orbit{position:absolute;color:#d4dce4;z-index:1;opacity:.75;text-shadow:0 0 10px #d4dce4}.orbit-one{font-size:44px;left:40%;top:10%;animation:floaty 6s ease-in-out infinite}.orbit-two{font-size:25px;right:28%;top:29%;animation:floaty 8s ease-in-out infinite reverse}@keyframes floaty{50%{transform:translateY(-9px) rotate(12deg)}}
+.desktop-sticker{position:absolute;z-index:2;color:#d9dfe4;text-align:center;text-shadow:0 2px 5px #000;opacity:.8}.desktop-sticker small{display:block;font-size:7px;letter-spacing:1px;line-height:1.4}.sticker-a{right:4%;bottom:13%;font-size:36px;transform:rotate(12deg)}.sticker-b{left:40%;bottom:8%;font-size:30px;transform:rotate(-9deg)}
+.window{border:1px solid #48545f;box-shadow:0 5px 18px #000b,0 0 0 1px #e6edf455,inset 0 0 0 2px #fff8;backdrop-filter:blur(3px);animation:windowIn .22s ease-out}@keyframes windowIn{from{opacity:.55;transform:translateY(7px) scale(.99)}to{opacity:1;transform:none}}
+.titlebar{height:29px;background:linear-gradient(180deg,#f9fbfc 0%,#dce2e7 25%,#9daab5 48%,#64717e 52%,#dce2e8 100%);border-bottom:1px solid #45515b;color:#1d2831;text-shadow:0 1px 1px #fff}
+.win-controls button{width:16px;height:16px;border-radius:4px;background:linear-gradient(#fff,#8c9aa6);border:1px solid #52616e;box-shadow:inset 0 1px #fff,0 1px 1px #47525d}.win-controls .close{background:linear-gradient(#fff,#c18e9d)}
+.profile-card{margin:10px;background:linear-gradient(145deg,#f8f9f8,#b8bec3 55%,#eef0f1);border:5px ridge #aab4bc;border-radius:11px;box-shadow:inset 0 0 0 2px #fff,inset 0 0 18px #68747e66,0 2px 4px #3338;padding:15px 11px 8px}
+.profile-inner{background:linear-gradient(145deg,#f8f8f5,#d3d5d5);border:1px solid #929ca4;box-shadow:inset 0 0 0 2px #fff;gap:11px;padding:12px 9px}
+.avatar{border:4px ridge #aeb8bf;box-shadow:0 2px 6px #0006}.profile-copy h1{font-size:25px;letter-spacing:-1px;color:#27323b;text-shadow:1px 1px #fff}.profile-copy p{color:#6e7880}.profile-copy hr{border-top:1px dotted #a0a8ae}.profile-links a{color:#526f83;text-decoration:none;border-bottom:1px dotted #6c8495}.profile-links a:hover{color:#9a6172}
+.chain{top:-30px;left:28%;font-size:35px;color:#f0f3f5;text-shadow:1px 2px 1px #424b52,0 0 5px #fff;letter-spacing:5px;transform:rotate(-7deg)}.id-hole{position:absolute;top:-8px;left:50%;width:35px;height:10px;border-radius:0 0 10px 10px;background:#707b83;border:2px solid #e6e9eb;box-shadow:inset 0 2px 3px #222}.profile-stars{color:#87939c;letter-spacing:5px}.id-footer{display:flex;justify-content:space-between;font-size:7px;letter-spacing:1.5px;color:#7b858d;border-top:1px solid #b5bdc2;padding:6px 3px 0;margin-top:5px}
+.gallery-head h2{font-size:34px;letter-spacing:1px;color:#27323b;text-shadow:1px 1px #fff}.gallery-subtitle{margin:0;color:#63717b;font:10px 'IBM Plex Mono'}.art-thumb{background:linear-gradient(145deg,#eef2f4,#aab5bd);border:2px solid #f4f6f7;outline:1px solid #687681;box-shadow:0 2px 4px #6b747a}.art-thumb img{filter:saturate(.93);transition:filter .2s,transform .2s}.art-thumb:hover img{filter:saturate(1.12);transform:scale(.985)}
+.folder-side{background:linear-gradient(90deg,#e1e6e9,#b6c1c9)}.folder-side button{color:#35424d}.folder-side button.active{background:linear-gradient(90deg,#f7f9fa,#c7d2da);border:1px solid #8e9ba5;box-shadow:inset 0 1px #fff}
+.window-toolbar{background:linear-gradient(#dce2e6,#b5c0c9)}.feed{background:#87939d}.feed article{border-color:#71808b;box-shadow:0 2px 4px #4d5963}
+.bottom-dock{background:linear-gradient(#f4f6f7,#b9c4cd 45%,#8996a1);border-top:1px solid #f5f7f8;box-shadow:0 -2px 12px #000b}.bottom-dock button{color:#27343e;border-right:1px solid #9aa7b0}.bottom-dock button:hover{background:linear-gradient(#fff,#b6c6d1)}
+.lightbox img{border:6px ridge #c5ced5;box-shadow:0 6px 25px #000}
+@media(max-width:850px){.desktop-note{right:12px;top:34px}.ambient-orbit,.desktop-sticker{display:none}}
+.cursor-glint{position:fixed;z-index:3000;pointer-events:none;color:#e8eef2;font-size:18px;text-shadow:0 0 8px #b8d7e8;animation:glintOut .65s ease-out forwards}@keyframes glintOut{to{opacity:0;transform:translateY(-18px) scale(1.6)}}
+
+/* V8 — Three selectable visual worlds */
+.theme-switcher{display:flex;align-items:center;gap:3px;margin-left:auto;margin-right:10px;white-space:nowrap}
+.theme-switcher span{font-size:8px;letter-spacing:1px;color:#586773;margin-right:3px}
+.theme-switcher button{font:8px 'IBM Plex Mono';padding:4px 6px;border:1px solid #71808b;border-radius:2px;background:linear-gradient(#fff,#b6c1ca);color:#293641;cursor:pointer}
+.theme-switcher button.active{background:linear-gradient(#748391,#dce3e8);box-shadow:inset 1px 1px 3px #34414d;color:#101820}
+body.theme-arcade .desktop{background:#090513;background-image:linear-gradient(transparent 50%,#ff36d00a 50%),radial-gradient(ellipse at 50% 70%,#6b1aa833,transparent 58%),linear-gradient(180deg,#10051d,#05030d);background-size:100% 4px,cover,cover}
+body.theme-arcade .desktop:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,#ff4de10a 0 1px,transparent 1px 4px),linear-gradient(90deg,transparent 0 49.8%,#ff39d00b 50%,transparent 50.2%)}
+body.theme-arcade 
+body.theme-arcade .terminal-label,body.theme-arcade .desktop-note{color:#65f5ff;text-shadow:0 0 8px #00d9ff}
+body.theme-arcade .titlebar{background:linear-gradient(#fff1ff,#dfb9eb 25%,#8c5caa 49%,#3a2457 52%,#c9a4d8);color:#241333}
+body.theme-arcade .window{box-shadow:0 0 0 1px #ff8af0,0 0 12px #f0f5,0 8px 22px #000b}
+body.theme-arcade .profile-card{border-color:#b56bd4;background:linear-gradient(145deg,#fff,#e5c7f1)}
+body.theme-arcade .bottom-dock{background:linear-gradient(#f6d9ff,#8b5aa9);border-color:#ffb5f7;box-shadow:0 0 18px #e63de966}
+body.theme-arcade .bottom-dock button{color:#29143b}
+body.theme-arcade .art-thumb:hover{outline-color:#ff55df;box-shadow:0 0 12px #ff55df}
+body.theme-arcade .ambient-orbit{color:#ff78e9;text-shadow:0 0 12px #ff3ce2}
+body.theme-arcade .desktop-sticker{color:#66f4ff}
+body.theme-galaxy .desktop{background:#050714;background-image:radial-gradient(1px 1px at 10% 20%,#fff 98%,transparent),radial-gradient(2px 2px at 70% 30%,#d9c8ff 98%,transparent),radial-gradient(1px 1px at 42% 72%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 82%,#b5d8ff 98%,transparent),radial-gradient(ellipse at 55% 40%,#4a287c66,transparent 48%),radial-gradient(ellipse at 25% 80%,#173b6b66,transparent 42%),linear-gradient(140deg,#090b20,#090516 60%,#15102d);background-size:180px 160px,230px 190px,140px 150px,200px 180px,cover,cover,cover}
+body.theme-galaxy 
+body.theme-galaxy .terminal-label,body.theme-galaxy .desktop-note{color:#c7c1ff;text-shadow:0 0 8px #9075ff}
+body.theme-galaxy .titlebar{background:linear-gradient(#f1edff,#c8c0e8 25%,#8276a8 49%,#42365f 52%,#c9c1e2);color:#211a36}
+body.theme-galaxy .window{box-shadow:0 0 0 1px #b4a2ed88,0 0 18px #7159d544,0 8px 22px #000b}
+body.theme-galaxy .profile-card{border-color:#9c8ac8;background:linear-gradient(145deg,#fff,#d5cdec)}
+body.theme-galaxy .bottom-dock{background:linear-gradient(#e9e3ff,#9d91c4);border-color:#cfc4ff}
+body.theme-galaxy .bottom-dock button{color:#2c2442}
+body.theme-galaxy .ambient-orbit{color:#e0d4ff;text-shadow:0 0 15px #ad8bff}
+body.theme-galaxy .desktop-sticker{color:#d5caff}
+body.theme-rain .desktop{background:#08141d;background-image:linear-gradient(115deg,#0b1924dd,#0a1a28aa),repeating-linear-gradient(102deg,transparent 0 22px,#a9d8e51a 23px,#a9d8e51a 24px,transparent 25px 48px),radial-gradient(ellipse at 75% 65%,#4b7f9b55,transparent 40%),linear-gradient(#101d29,#060d15)}
+body.theme-rain .desktop:before{content:"";position:absolute;inset:-30% 0;background:repeating-linear-gradient(100deg,transparent 0 18px,#c3e9f21c 19px,#c3e9f21c 20px,transparent 21px 42px);animation:rainfall .55s linear infinite;pointer-events:none;z-index:1}
+@keyframes rainfall{to{transform:translateY(42px)}}
+body.theme-rain 
+body.theme-rain .terminal-label,body.theme-rain .desktop-note{color:#a7d6e5;text-shadow:0 0 8px #4ba0bd}
+body.theme-rain .titlebar{background:linear-gradient(#edf5f7,#b9cbd2 25%,#718c98 49%,#344b58 52%,#b9cbd2);color:#1a2c35}
+body.theme-rain .window{box-shadow:0 0 0 1px #b4d7e244,0 0 18px #4c9fba33,0 8px 22px #000b}
+body.theme-rain .profile-card{border-color:#8ba8b4;background:linear-gradient(145deg,#f5fafb,#c3d4d9)}
+body.theme-rain .bottom-dock{background:linear-gradient(#dce9ed,#829da8);border-color:#d6e8ed}
+body.theme-rain .bottom-dock button{color:#172d38}
+body.theme-rain .ambient-orbit{color:#c1e5ed;text-shadow:0 0 12px #75c4d8}
+body.theme-rain .desktop-sticker{color:#b4dce6}
+@media(max-width:850px){.theme-switcher{position:absolute;right:4px;top:31px;z-index:1001;background:#c3ccd4;padding:3px;border:1px solid #82909b}.theme-switcher span{display:none}.system-status{margin-left:0}}
+
+
+/* V9 — each theme gets its own window language */
+
+/* ARCADE: pixel cabinet / CRT game menu */
+body.theme-arcade .desktop{
+  background-color:#080516;
+  background-image:
+    radial-gradient(ellipse at 50% 62%,#ff2bcb45 0,transparent 34%),
+    radial-gradient(ellipse at 15% 28%,#00eaff24 0,transparent 30%),
+    radial-gradient(ellipse at 88% 22%,#873dff30 0,transparent 28%),
+    linear-gradient(180deg,#100722 0%,#09051b 58%,#16072a 100%);
+}
+body.theme-arcade .desktop:before{
+  content:"";position:absolute;left:-15%;right:-15%;bottom:-27%;height:62%;
+  background:
+    linear-gradient(#ff46db55 1px,transparent 1px),
+    linear-gradient(90deg,#ff46db55 1px,transparent 1px);
+  background-size:42px 25px;background-position:center;
+  transform:perspective(180px) rotateX(54deg);
+  transform-origin:top;opacity:.5;pointer-events:none;z-index:0;
+  mask-image:linear-gradient(to bottom,#000,transparent 85%);
+}
+body.theme-arcade .window{
+  background:#17112b;color:#f5eaff;border:0;border-radius:0;
+  outline:2px solid #ff54dc;
+  box-shadow:0 0 0 4px #291348,0 0 0 6px #00eaff,
+    0 0 22px #ff39d788,0 12px 30px #000d;
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+  animation:arcadePop .24s steps(4,end);
+}
+@keyframes arcadePop{0%{transform:scale(.94);filter:brightness(1.8)}100%{transform:scale(1);filter:none}}
+body.theme-arcade .window:before{inset:5px;border:1px solid #9c58d5;opacity:.7}
+body.theme-arcade .titlebar{
+  height:32px;padding-left:12px;background:
+    repeating-linear-gradient(90deg,#ffffff0a 0 2px,transparent 2px 5px),
+    linear-gradient(90deg,#43206b,#24123f 55%,#143b5a);
+  border-bottom:2px solid #00eaff;color:#fff;text-shadow:2px 2px #a326b5;
+  font-size:10px;letter-spacing:.5px;
+}
+body.theme-arcade .win-controls{gap:5px}
+body.theme-arcade .win-controls button{
+  width:17px;height:17px;border-radius:0;border:2px solid #f7caff;
+  background:#ed49c9;color:#190c2d;box-shadow:2px 2px 0 #6c2a9b;
+}
+body.theme-arcade .win-controls .close{background:#ff5e76}
+body.theme-arcade .profile-card,body.theme-arcade .profile-inner{
+  background:linear-gradient(135deg,#25153d,#17112c);border:1px solid #8e55bf;
+  box-shadow:inset 0 0 0 2px #ffffff0c,0 0 12px #9a45d555;color:#f7eaff;
+}
+body.theme-arcade .profile-copy{color:#f4eaff}
+body.theme-arcade .profile-copy h1{color:#fff;text-shadow:2px 2px #b72bce}
+body.theme-arcade .profile-copy p,body.theme-arcade .profile-copy span,
+body.theme-arcade .profile-copy small,body.theme-arcade .id-footer{color:#c6a9e7}
+body.theme-arcade .profile-copy hr{border-color:#76509a}
+body.theme-arcade .profile-links a{color:#62f5ff}
+body.theme-arcade .profile-stars{color:#ff75df}
+body.theme-arcade .avatar{border:3px solid #ff67df}
+body.theme-arcade .window-toolbar,body.theme-arcade .toolbar,
+body.theme-arcade .menu-row,body.theme-arcade .address-row{
+  background:#211638;color:#e8dafa;border-color:#704b9c;
+}
+body.theme-arcade .window-toolbar button,body.theme-arcade .toolbar button,
+body.theme-arcade .classic-button,body.theme-arcade .upload,
+body.theme-arcade .address-row code{
+  background:#382052;color:#fff;border:1px solid #ed63d9;
+  box-shadow:2px 2px 0 #0b0716;font-family:'IBM Plex Mono',monospace;
+}
+body.theme-arcade .explorer,body.theme-arcade .gallery-pane{background:#100d20;color:#f3eaff}
+body.theme-arcade .folder-side{background:#1b1430;border-color:#704b9c}
+body.theme-arcade .folder-side b,body.theme-arcade .folder-side button{color:#d8c5f3}
+body.theme-arcade .folder-side button.active,body.theme-arcade .folder-side button:hover{background:#392052;border-color:#a65ed0}
+body.theme-arcade .gallery-head h2{color:#ffb4f1;text-shadow:2px 2px #662b9b}
+body.theme-arcade .gallery-head small,body.theme-arcade .gallery-subtitle{color:#a7eefa}
+body.theme-arcade .art-thumb{background:#251638;border:2px solid #e85fd4;outline:1px solid #00eaff}
+body.theme-arcade .art-thumb small{color:#f5eaff}
+body.theme-arcade .feed{background:#100d20}
+body.theme-arcade .feed article{background:#261638;color:#fff;border:1px solid #a34dbf}
+body.theme-arcade .feed small{color:#c8b4e8}
+body.theme-arcade .paper-content{background:#211638;color:#f4eaff;border:1px solid #a34dbf}
+body.theme-arcade .paper-content>small,body.theme-arcade .paper-content p{color:#d8c5f3}
+body.theme-arcade .paper-content textarea{background:#100d20;color:#fff;border:1px solid #8f55bd}
+body.theme-arcade .music-box{background:#211638;color:#fff}
+body.theme-arcade .bottom-dock{background:linear-gradient(#2c1748,#100a20);border-top:2px solid #00eaff}
+body.theme-arcade .bottom-dock button{color:#f8eaff;border-color:#57316f}
+body.theme-arcade .bottom-dock button:hover{background:#66317b;color:#fff}
+body.theme-arcade .bottom-dock span{color:#7df6ff}
+
+/* GALAXY: rounded glass observatory panels */
+body.theme-galaxy .window{
+  background:linear-gradient(145deg,#28274aee,#17182fee);
+  color:#f0edff;border:1px solid #bba8ff88;border-radius:15px;
+  box-shadow:inset 0 1px #ffffff55,0 0 0 1px #6d5aa955,0 12px 35px #020313bb,0 0 25px #9371ff33;
+  overflow:hidden;
+}
+body.theme-galaxy .window:before{inset:4px;border:1px solid #d6cbff22;border-radius:11px}
+body.theme-galaxy .titlebar{
+  height:35px;background:linear-gradient(100deg,#504276,#282544 48%,#263d5d);
+  border-bottom:1px solid #a99be866;color:#fff;text-shadow:0 1px 5px #a78aff;
+  padding-left:13px;letter-spacing:.3px;
+}
+body.theme-galaxy .win-controls button{border-radius:50%;border:1px solid #c8baff;background:radial-gradient(circle at 35% 25%,#fff,#a995e9 55%,#51417e);color:#241b44;box-shadow:0 0 8px #bba5ff88}
+body.theme-galaxy .win-controls .close{background:radial-gradient(circle at 35% 25%,#fff,#e69bbd 60%,#794b7b)}
+body.theme-galaxy .profile-card,body.theme-galaxy .profile-inner{background:linear-gradient(145deg,#363357,#242541);border:1px solid #9487c8;color:#f5efff;box-shadow:inset 0 0 25px #b7a3ff12}
+body.theme-galaxy .profile-copy{color:#f4efff}
+body.theme-galaxy .profile-copy h1{color:#fff;text-shadow:0 0 12px #c2a8ff}
+body.theme-galaxy .profile-copy p,body.theme-galaxy .profile-copy span,body.theme-galaxy .profile-copy small,body.theme-galaxy .id-footer{color:#d1c7f5}
+body.theme-galaxy .profile-copy hr{border-color:#7770a8}
+body.theme-galaxy .profile-links a{color:#a8e8ff}
+body.theme-galaxy .window-toolbar,body.theme-galaxy .toolbar,body.theme-galaxy .menu-row,body.theme-galaxy .address-row{background:#292847;color:#eee9ff;border-color:#7770a8}
+body.theme-galaxy .window-toolbar button,body.theme-galaxy .toolbar button,body.theme-galaxy .classic-button,body.theme-galaxy .upload,body.theme-galaxy .address-row code{background:linear-gradient(#55507b,#302d50);color:#fff;border:1px solid #a69bdb;box-shadow:inset 0 1px #ffffff44}
+body.theme-galaxy .explorer,body.theme-galaxy .gallery-pane{background:linear-gradient(145deg,#1d203b,#292442);color:#f2edff}
+body.theme-galaxy .folder-side{background:linear-gradient(90deg,#292847,#353052);border-color:#716a9a}
+body.theme-galaxy .folder-side b,body.theme-galaxy .folder-side button{color:#e0d9fa}
+body.theme-galaxy .folder-side button.active,body.theme-galaxy .folder-side button:hover{background:#4b426e;border-color:#a79ae1}
+body.theme-galaxy .gallery-head h2{color:#e5d7ff;text-shadow:0 0 14px #9e7aff}
+body.theme-galaxy .gallery-head small,body.theme-galaxy .gallery-subtitle{color:#b9dfff}
+body.theme-galaxy .art-thumb{background:#292747;border-color:#d1c5ff;outline-color:#7463a8}
+body.theme-galaxy .art-thumb small{color:#f5efff}
+body.theme-galaxy .feed{background:#17182f}
+body.theme-galaxy .feed article{background:#303052;color:#fff;border-color:#8277b4}
+body.theme-galaxy .feed small{color:#c9c0eb}
+body.theme-galaxy .paper-content{background:linear-gradient(145deg,#333052,#252440);color:#f3edff}
+body.theme-galaxy .paper-content>small,body.theme-galaxy .paper-content p{color:#d6cef3}
+body.theme-galaxy .paper-content textarea{background:#1c1c35;color:#fff;border-color:#9286c4}
+body.theme-galaxy .music-box{background:#292847;color:#fff}
+body.theme-galaxy .bottom-dock{background:linear-gradient(#383454,#1c1c35);border-top:1px solid #a89be4}
+body.theme-galaxy .bottom-dock button{color:#f3edff;border-color:#5b547e}
+body.theme-galaxy .bottom-dock button:hover{background:#5b4b83}
+body.theme-galaxy .bottom-dock span{color:#c6bbff}
+
+/* RAIN: translucent rainy-day glass / blue-hour windows */
+body.theme-rain .desktop{
+  background-color:#07121d;
+  background-image:
+    radial-gradient(ellipse at 78% 45%,#e0a96b35 0,transparent 12%),
+    radial-gradient(ellipse at 22% 54%,#5da8c34a 0,transparent 23%),
+    linear-gradient(180deg,#0b1c2b 0%,#122b3b 52%,#07111d 100%);
+}
+body.theme-rain .desktop:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(0deg,#020812aa 0 17%,transparent 42%),
+    repeating-linear-gradient(90deg,transparent 0 7%,#0b1725 7.1% 7.8%,transparent 7.9% 12%),
+    radial-gradient(ellipse at 50% 100%,#5aa6c322,transparent 48%);
+  opacity:.9;
+}
+body.theme-rain .desktop:before{
+  content:"";position:absolute;inset:-40% -10%;z-index:1;pointer-events:none;
+  background:
+    repeating-linear-gradient(102deg,transparent 0 17px,#d8f4ff24 18px,#d8f4ff24 19px,transparent 20px 39px),
+    repeating-linear-gradient(95deg,transparent 0 71px,#9bc8d51a 72px,#9bc8d51a 73px,transparent 74px 120px);
+  animation:rainfall .72s linear infinite;filter:blur(.2px);
+}
+body.theme-rain .window{
+  background:linear-gradient(135deg,#d9e8eddd,#7895a5e8);
+  color:#122b38;border:1px solid #d7f0f6a8;border-radius:8px;
+  box-shadow:inset 0 1px #ffffffb0,0 0 0 1px #1c3e50,0 12px 30px #020a12bb,0 0 22px #79c7df22;
+  backdrop-filter:blur(14px) saturate(1.25);overflow:hidden;
+}
+body.theme-rain .window:before{inset:4px;border:1px solid #f4ffff66;border-radius:5px}
+body.theme-rain .titlebar{
+  height:34px;background:linear-gradient(100deg,#d9edf1d9,#7797a8e8 50%,#344f62e8);
+  border-bottom:1px solid #d7f4ff99;color:#102b3b;text-shadow:0 1px #ffffff99;
+  padding-left:12px;letter-spacing:.2px;
+}
+body.theme-rain .win-controls button{border-radius:4px;border:1px solid #315365;background:linear-gradient(#f5ffff,#8caeba);color:#123342;box-shadow:inset 0 1px #fff}
+body.theme-rain .win-controls .close{background:linear-gradient(#fff0f1,#d58c91)}
+body.theme-rain .profile-card,body.theme-rain .profile-inner{background:linear-gradient(145deg,#eaf5f5e8,#a8c3cce8);border:1px solid #efffff;color:#173342;box-shadow:inset 0 0 18px #fff7}
+body.theme-rain .profile-copy{color:#173342}
+body.theme-rain .profile-copy h1{color:#173342;text-shadow:0 1px #fff}
+body.theme-rain .profile-copy p,body.theme-rain .profile-copy span,body.theme-rain .profile-copy small,body.theme-rain .id-footer{color:#365969}
+body.theme-rain .profile-copy hr{border-color:#7395a2}
+body.theme-rain .profile-links a{color:#17627d}
+body.theme-rain .window-toolbar,body.theme-rain .toolbar,body.theme-rain .menu-row,body.theme-rain .address-row{background:#b4cbd4e8;color:#183746;border-color:#6d91a0}
+body.theme-rain .window-toolbar button,body.theme-rain .toolbar button,body.theme-rain .classic-button,body.theme-rain .upload,body.theme-rain .address-row code{background:linear-gradient(#f3fcff,#a6c2cd);color:#153746;border:1px solid #648797;box-shadow:inset 0 1px #fff}
+body.theme-rain .explorer,body.theme-rain .gallery-pane{background:linear-gradient(145deg,#d2e2e7,#91aeb9);color:#173342}
+body.theme-rain .folder-side{background:linear-gradient(90deg,#c7dce2,#91aeba);border-color:#7698a5}
+body.theme-rain .folder-side b,body.theme-rain .folder-side button{color:#234656}
+body.theme-rain .folder-side button.active,body.theme-rain .folder-side button:hover{background:#edf8f9;border-color:#789eac}
+body.theme-rain .gallery-head h2{color:#183e50;text-shadow:0 1px #fff}
+body.theme-rain .gallery-head small,body.theme-rain .gallery-subtitle{color:#426b7b}
+body.theme-rain .art-thumb{background:#9bb8c2;border-color:#eaf8fb;outline-color:#557b8b}
+body.theme-rain .art-thumb small{color:#173342}
+body.theme-rain .feed{background:#8daab5}
+body.theme-rain .feed article{background:#dcebef;color:#173342;border-color:#6c8c99}
+body.theme-rain .feed small{color:#55717d}
+body.theme-rain .paper-content{background:linear-gradient(145deg,#e5f0f1,#bfd3d9);color:#173342}
+body.theme-rain .paper-content>small,body.theme-rain .paper-content p{color:#355969}
+body.theme-rain .paper-content textarea{background:#f5fbfc;color:#173342;border-color:#7797a3}
+body.theme-rain .music-box{background:#b8d0d8;color:#173342}
+body.theme-rain .bottom-dock{background:linear-gradient(#d5e8eddd,#7195a5ee);border-top:1px solid #e8fbff;backdrop-filter:blur(12px)}
+body.theme-rain .bottom-dock button{color:#143545;border-color:#7195a5}
+body.theme-rain .bottom-dock button:hover{background:#e8f7fa88}
+body.theme-rain .bottom-dock span{color:#234e60}
+
+/* V10 — cinematic welcome / enter screen */
+.boot-screen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#292044 0,#100d20 46%,#05050b 100%);color:#f6f1ff;
+  font-family:'IBM Plex Mono',monospace;transition:opacity .7s ease,visibility .7s ease}
+.boot-screen:before,.boot-screen:after{content:"";position:absolute;pointer-events:none}
+.boot-screen:before{inset:0;background:linear-gradient(transparent 50%,#0002 50%);background-size:100% 4px;opacity:.5}
+.boot-screen:after{width:65vw;height:65vw;border:1px solid #ffffff0d;border-radius:50%;box-shadow:0 0 0 55px #ffffff06,0 0 0 110px #ffffff04,0 0 100px #a88aff18}
+.boot-scanlines{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 80px,#ffffff05 81px,#ffffff05 82px,transparent 83px 150px);animation:bootDrift 18s linear infinite}
+@keyframes bootDrift{to{transform:translateX(40px)}}
+.boot-panel{position:relative;z-index:2;width:min(520px,calc(100vw - 36px));padding:34px 38px 25px;border:1px solid #c8b7ff55;
+  background:linear-gradient(145deg,#27213dcc,#100e20e8);box-shadow:0 0 0 5px #ffffff08,0 25px 90px #000b,0 0 70px #9474ff22;
+  backdrop-filter:blur(16px);text-align:center}
+.boot-topline,.boot-footer{display:flex;justify-content:space-between;gap:12px;color:#a89cce;font-size:8px;letter-spacing:1.5px}
+.boot-emblem{margin:29px auto 9px;width:62px;height:62px;display:grid;place-items:center;border:1px solid #c5b4ff88;border-radius:50%;
+  color:#e7dcff;font-size:31px;box-shadow:0 0 25px #a68aff55,inset 0 0 20px #a68aff22;animation:emblemPulse 3s ease-in-out infinite}
+@keyframes emblemPulse{50%{box-shadow:0 0 42px #a68aff99,inset 0 0 28px #a68aff44;transform:rotate(8deg)}}
+.boot-kicker{font-size:9px;letter-spacing:4px;color:#b9abd9;margin:0}
+.boot-panel h1{font-family:Georgia,serif;font-size:clamp(48px,10vw,76px);letter-spacing:3px;line-height:1;margin:7px 0;color:#fff;text-shadow:0 0 28px #b69aff55}
+.boot-panel h1 span{color:#c6b7ed}
+.boot-subtitle{font-family:Georgia,serif;font-style:italic;color:#c5bddb;font-size:13px;margin:12px 0 27px}
+.boot-divider{display:flex;align-items:center;gap:12px;color:#a99acb;font-size:8px;letter-spacing:1.7px}
+.boot-divider i{height:1px;background:#a99acb55;flex:1}
+.boot-themes{display:flex;justify-content:center;gap:9px;margin:17px 0 23px}
+.boot-themes button{min-width:100px;padding:10px 12px;border:1px solid #8474aa88;background:#ffffff09;color:#e8e0ff;font:10px 'IBM Plex Mono';letter-spacing:1px;cursor:pointer;transition:.2s}
+.boot-themes button span{font-size:9px}
+.boot-themes button:hover,.boot-themes button.active{background:#a58bdc25;border-color:#d6c6ff;box-shadow:0 0 16px #b49bff44;transform:translateY(-2px)}
+.visitor-name-label{display:block;text-align:left;margin:0 0 7px;color:#b9abd9;font-size:8px;letter-spacing:2px}
+.visitor-name-input{width:100%;box-sizing:border-box;padding:13px 14px;margin:0 0 14px;border:1px solid #a99acb88;background:#090714aa;color:#fff;font:11px 'IBM Plex Mono',monospace;letter-spacing:1px;outline:none;transition:.2s}
+.visitor-name-input::placeholder{color:#8f84ae}
+.visitor-name-input:focus{border-color:#ff65df;box-shadow:0 0 0 2px #ff65df22,0 0 18px #f0c4}
+.visitor-name-input.name-needed{border-color:#ff6b91;box-shadow:0 0 0 2px #ff6b9122}
+.desktop-note#desktopWelcome{max-width:220px;padding:8px 11px;border:1px solid #ff62df88;background:#140923cc;color:#ffd9fb;text-shadow:0 0 9px #f0c;box-shadow:0 0 16px #f0c3;letter-spacing:1.2px}
+.desktop-note#desktopWelcome span{color:#bda8d9;font-size:7px;letter-spacing:1.5px}
+.enter-button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border:1px solid #e0d6ff;background:linear-gradient(100deg,#e8e0ff,#a99ad3);color:#211b36;font: bold 11px 'IBM Plex Mono';letter-spacing:2px;cursor:pointer;box-shadow:0 5px 0 #655785,0 10px 24px #0005;transition:.18s}
+.enter-button:hover{transform:translateY(-2px);box-shadow:0 7px 0 #655785,0 14px 28px #0006;filter:brightness(1.08)}
+.enter-button:active{transform:translateY(3px);box-shadow:0 2px 0 #655785}
+.enter-button b{font-size:18px}
+.boot-footer{margin-top:24px;color:#8f84ae;font-size:7px}
+.boot-corner{position:absolute;z-index:2;bottom:22px;color:#8e83ae;font-size:8px;line-height:1.8;letter-spacing:1px}
+.boot-corner-left{left:25px}.boot-corner-right{right:25px;text-align:right}
+.boot-screen.leaving{opacity:0;visibility:hidden;pointer-events:none}
+body.booting{overflow:hidden}
+body.booting .system-bar,body.booting .desktop{filter:blur(3px);transform:scale(1.01)}
+/* Arcade boot identity */
+body.theme-arcade .boot-screen{background:radial-gradient(ellipse at 50% 50%,#42105b 0,#10051e 48%,#05020b 100%)}
+body.theme-arcade .boot-screen:after{width:90vw;height:90vw;border:1px solid #ff54df44;box-shadow:0 0 0 45px #00eaff10,0 0 0 90px #ff54df0b,0 0 100px #f0f}
+body.theme-arcade .boot-panel{border:2px solid #ff5bdf;border-radius:0;background:#100b20ee;box-shadow:0 0 0 5px #00eaff44,0 0 35px #f0c}
+body.theme-arcade .boot-panel h1{font-family:'Courier New',monospace;color:#fff;text-shadow:3px 3px #f0c, -2px -2px #0ff}
+body.theme-arcade .boot-panel h1 span,.theme-arcade .boot-emblem{color:#69f7ff}
+body.theme-arcade .boot-emblem{border-radius:0;border-color:#00eaff;box-shadow:0 0 20px #0ff}
+body.theme-arcade .boot-themes button{border:1px solid #a34dbf;background:#211333}
+body.theme-arcade .boot-themes button.active,body.theme-arcade .boot-themes button:hover{border-color:#00eaff;box-shadow:0 0 16px #f0c}
+body.theme-arcade .enter-button{background:linear-gradient(90deg,#ff4dd8,#8b55ff);color:#170923;border-color:#fff;box-shadow:0 5px 0 #57216f,0 0 20px #f0c}
+body.theme-arcade .boot-topline,body.theme-arcade .boot-footer,body.theme-arcade .boot-corner{color:#79f6ff}
+/* Galaxy boot identity */
+body.theme-galaxy .boot-screen{background:radial-gradient(ellipse at 50% 48%,#3b286e 0,#10102b 48%,#030511 100%)}
+body.theme-galaxy .boot-panel{border-radius:22px;border-color:#c5b5ff88;background:linear-gradient(145deg,#37305dcc,#15152ee8)}
+body.theme-galaxy .boot-emblem{border-radius:50%}
+/* Rain boot identity */
+body.theme-rain .boot-screen{background:linear-gradient(120deg,#071722,#19384a 52%,#08121e)}
+body.theme-rain .boot-screen:before{background:repeating-linear-gradient(100deg,transparent 0 18px,#d8f4ff24 19px,#d8f4ff24 20px,transparent 21px 42px);animation:rainfall .7s linear infinite}
+body.theme-rain .boot-panel{border-radius:8px;border-color:#c8e8f088;background:linear-gradient(145deg,#b8d2d9dd,#304e61ee);color:#102b3b;box-shadow:0 25px 90px #000b,0 0 50px #80c9df33}
+body.theme-rain .boot-panel h1{color:#153b50;text-shadow:0 1px #fff}
+body.theme-rain .boot-panel h1 span,body.theme-rain .boot-kicker,body.theme-rain .boot-subtitle,body.theme-rain .boot-divider,body.theme-rain .boot-topline,body.theme-rain .boot-footer{color:#244e61}
+body.theme-rain .boot-emblem{color:#174a61;border-color:#dffaff;box-shadow:0 0 25px #c9f3ff88}
+body.theme-rain .boot-themes button{background:#e8f6f766;color:#173b4d;border-color:#6f9aa9}
+body.theme-rain .boot-themes button.active,body.theme-rain .boot-themes button:hover{background:#fff;border-color:#315f73;box-shadow:0 0 15px #dffaff}
+body.theme-rain .enter-button{background:linear-gradient(100deg,#173e54,#47798d);color:#f0fbff;border-color:#c6e8f2;box-shadow:0 5px 0 #102b3b}
+body.theme-rain .boot-corner{color:#b4dce6}
+@media(max-width:600px){.boot-panel{padding:25px 20px 20px}.boot-corner{display:none}.boot-themes{gap:5px}.boot-themes button{min-width:0;flex:1;padding:9px 5px}.boot-panel h1{font-size:54px}}
+
+/* V11 — clean desktop with apps opened on demand */
+.window{display:none}
+.app-launcher{position:absolute;left:28px;top:105px;z-index:2;display:grid;grid-template-columns:repeat(2,82px);gap:13px 10px}
+.app-icon{width:78px;min-height:76px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:#e7eaf0;background:#ffffff0b;border:1px solid transparent;border-radius:7px;cursor:pointer;text-shadow:0 1px 3px #000;
+  transition:background .16s,border .16s,transform .16s}
+.app-icon span{font-size:27px;line-height:1.1;filter:drop-shadow(0 2px 3px #0007)}
+.app-icon small{font:9px 'IBM Plex Mono',monospace;letter-spacing:.1px;color:inherit;text-align:center}
+.app-icon:hover{background:#ffffff20;border-color:#ffffff55;transform:translateY(-2px)}
+.desktop-hint{position:absolute;left:28px;bottom:62px;z-index:2;color:#aab4c1;font:8px 'IBM Plex Mono',monospace;letter-spacing:1.5px;text-shadow:0 1px 4px #000}
+.desktop-hint span{color:#fff;margin-left:5px}
+body.theme-arcade .app-icon{color:#fff;text-shadow:0 0 7px #ff42d9,1px 2px #160824;border:1px solid #ff65df33;border-radius:0;background:#180d2b99}
+body.theme-arcade .app-icon:hover{background:#6b247c88;border-color:#00eaff;box-shadow:0 0 14px #f0c}
+body.theme-arcade .desktop-hint{color:#71f5ff;text-shadow:0 0 8px #0ff}
+body.theme-galaxy .app-icon{color:#f3eaff;background:#aaa0e514;border:1px solid #d5c8ff22;border-radius:13px;backdrop-filter:blur(8px)}
+body.theme-galaxy .app-icon:hover{background:#9c85d644;border-color:#d6c6ff;box-shadow:0 0 15px #a88aff44}
+body.theme-galaxy .desktop-hint{color:#c7bbf0}
+body.theme-rain .app-icon{color:#effaff;background:#d9f4ff18;border:1px solid #d9f4ff2c;border-radius:8px;backdrop-filter:blur(9px)}
+body.theme-rain .app-icon:hover{background:#d9f4ff38;border-color:#e8fbff;box-shadow:0 0 15px #8bd5ee55}
+body.theme-rain .desktop-hint{color:#c1e5ed}
+@media(max-width:700px){.app-launcher{left:10px;top:90px;grid-template-columns:repeat(2,66px);gap:7px}.app-icon{width:64px;min-height:66px}.app-icon span{font-size:23px}.app-icon small{font-size:8px}.desktop-hint{left:10px;bottom:60px;font-size:7px}}
+
+.app-icon.selected{background:#ffffff28;border-color:#ffffff77}
+body.theme-arcade .app-icon.selected{border-color:#00eaff;box-shadow:0 0 12px #f0c}
+body.theme-galaxy .app-icon.selected{border-color:#e4d8ff;box-shadow:0 0 14px #9d83ff66}
+body.theme-rain .app-icon.selected{border-color:#e7fbff;box-shadow:0 0 12px #8bd5ee66}
+
+/* MONO: monochrome archive with a cinematic black-and-white wallpaper */
+body.theme-rain .desktop{
+  background-color:#080808;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.48) 42%,rgba(0,0,0,.12) 100%),url('assets/mono-cat-wallpaper.png');
+  background-size:cover;background-position:center center;background-repeat:no-repeat;
+}
+body.theme-rain .desktop:before{content:none;animation:none}
+body.theme-rain .desktop:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(0deg,#0008,transparent 28%,transparent 75%,#0005),radial-gradient(ellipse at 70% 45%,transparent 15%,#0005 100%)}
+body.theme-rain 
+body.theme-rain .terminal-label,body.theme-rain .desktop-note,body.theme-rain .desktop-hint{color:#ededed;text-shadow:0 1px 5px #000,0 0 8px #fff4}
+body.theme-rain .side-code,body.theme-rain .ambient-orbit,body.theme-rain .desktop-sticker{color:#f2f2f2;text-shadow:0 1px 6px #000}
+body.theme-rain .window{background:#d9d9d9;color:#171717;border:1px solid #111;border-radius:2px;box-shadow:0 0 0 1px #fff8,0 12px 35px #000b}
+body.theme-rain .window:before{border:1px solid #fff;inset:3px}
+body.theme-rain .titlebar{background:linear-gradient(#fafafa,#d7d7d7 48%,#aaa 52%,#e9e9e9);color:#171717;border-bottom:1px solid #555;text-shadow:0 1px #fff}
+body.theme-rain .win-controls button{border-radius:2px;background:linear-gradient(#fff,#aaa);border:1px solid #555;color:#111;box-shadow:inset 0 1px #fff}
+body.theme-rain .win-controls .close{background:linear-gradient(#fff,#b7b7b7)}
+body.theme-rain .profile-card,body.theme-rain .profile-inner{background:linear-gradient(145deg,#fff,#c8c8c8);border-color:#777;color:#171717;box-shadow:inset 0 0 0 1px #fff}
+body.theme-rain .profile-copy,body.theme-rain .profile-copy h1{color:#222;text-shadow:0 1px #fff}
+body.theme-rain .profile-copy p,body.theme-rain .profile-copy span,body.theme-rain .profile-copy small,body.theme-rain .id-footer{color:#555}
+body.theme-rain .profile-links a{color:#222}
+body.theme-rain .window-toolbar,body.theme-rain .toolbar,body.theme-rain .menu-row,body.theme-rain .address-row{background:linear-gradient(#eee,#c4c4c4);color:#222;border-color:#888}
+body.theme-rain .window-toolbar button,body.theme-rain .toolbar button,body.theme-rain .classic-button,body.theme-rain .upload,body.theme-rain .address-row code{background:linear-gradient(#fff,#c9c9c9);color:#171717;border:1px solid #777;box-shadow:inset 0 1px #fff}
+body.theme-rain .explorer,body.theme-rain .gallery-pane{background:linear-gradient(145deg,#eee,#c4c4c4);color:#222}
+body.theme-rain .folder-side{background:linear-gradient(90deg,#e7e7e7,#bdbdbd);border-color:#888}
+body.theme-rain .folder-side b,body.theme-rain .folder-side button{color:#333}
+body.theme-rain .folder-side button.active,body.theme-rain .folder-side button:hover{background:#fff;border-color:#777}
+body.theme-rain .gallery-head h2{color:#171717;text-shadow:0 1px #fff}
+body.theme-rain .gallery-head small,body.theme-rain .gallery-subtitle{color:#555}
+body.theme-rain .art-thumb{background:#bbb;border-color:#fff;outline-color:#555}
+body.theme-rain .art-thumb small{color:#222}
+body.theme-rain .feed{background:#aaa}
+body.theme-rain .feed article{background:#eee;color:#222;border-color:#555}
+body.theme-rain .feed small{color:#555}
+body.theme-rain .paper-content{background:linear-gradient(145deg,#f5f5f5,#d0d0d0);color:#222}
+body.theme-rain .paper-content>small,body.theme-rain .paper-content p{color:#444}
+body.theme-rain .paper-content textarea{background:#fff;color:#222;border-color:#777}
+body.theme-rain .music-box{background:#d0d0d0;color:#222}
+body.theme-rain .bottom-dock{background:linear-gradient(#f6f6f6,#aaa);border-top:1px solid #fff;box-shadow:0 -3px 14px #0009}
+body.theme-rain .bottom-dock button{color:#222;border-color:#999}
+body.theme-rain .bottom-dock button:hover{background:#fff}
+body.theme-rain .bottom-dock span{color:#333}
+body.theme-rain .app-icon{color:#fff;background:#0006;border:1px solid #fff3;border-radius:3px;backdrop-filter:blur(4px);text-shadow:0 1px 4px #000}
+body.theme-rain .app-icon:hover,body.theme-rain .app-icon.selected{background:#fff3;border-color:#fff;box-shadow:0 0 12px #fff6}
+body.theme-rain .boot-screen{background:linear-gradient(90deg,#050505,#222 55%,#050505);}
+body.theme-rain .boot-screen:before{background:repeating-linear-gradient(0deg,#fff0 0 3px,#fff1 4px,transparent 5px 7px);animation:none}
+body.theme-rain .boot-panel{border-radius:2px;border:1px solid #eee;background:linear-gradient(145deg,#e8e8e8ee,#777e);color:#111;box-shadow:0 25px 90px #000d,0 0 0 5px #fff2}
+body.theme-rain .boot-panel h1{color:#111;text-shadow:2px 2px #fff}
+body.theme-rain .boot-panel h1 span,body.theme-rain .boot-kicker,body.theme-rain .boot-subtitle,body.theme-rain .boot-divider,body.theme-rain .boot-topline,body.theme-rain .boot-footer{color:#333}
+body.theme-rain .boot-emblem{color:#111;border-color:#333;box-shadow:0 0 18px #fff8}
+body.theme-rain .boot-themes button{background:#eee;color:#222;border-color:#777}
+body.theme-rain .boot-themes button.active,body.theme-rain .boot-themes button:hover{background:#222;color:#fff;border-color:#111;box-shadow:0 0 12px #fff6}
+body.theme-rain .enter-button{background:linear-gradient(#333,#080808);color:#fff;border-color:#fff;box-shadow:0 5px 0 #000}
+body.theme-rain .boot-corner{color:#eee}
+
+
+/* V15 — Galaxy uses a genuine named constellation star chart, randomly selected. */
+body.theme-galaxy .constellation-art{display:none;position:absolute;z-index:0;pointer-events:none;width:min(48vw,620px);height:min(48vw,620px);left:54%;top:48%;transform:translate(-50%,-50%);opacity:.72;filter:drop-shadow(0 0 14px #9b83ff55)}
+body.theme-galaxy .constellation-art{display:block}
+.constellation-art svg{width:100%;height:100%;overflow:visible}
+.constellation-lines line{stroke:#c9bdff;stroke-width:.34;stroke-opacity:.72;stroke-dasharray:1.2 1.8;fill:none}
+.constellation-art .star{fill:#fff4d6;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #b6a2ff)}
+.constellation-art .star-1{fill:#c9c1ff}.constellation-art .star-2{fill:#9ee7ff}
+.constellation-art .dust{fill:#d7d0ff;opacity:.38}
+.constellation-name{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font:10px 'IBM Plex Mono',monospace;letter-spacing:3px;color:#d9d0ff;text-shadow:0 0 10px #9e86ff;white-space:nowrap;opacity:.8}
+@media(max-width:700px){.constellation-art{width:82vw;height:82vw;left:56%;top:43%;opacity:.48}.constellation-name{font-size:8px;letter-spacing:2px}}
+
+
+/* Arcade: synthwave sunset with palm silhouettes. */
+body.theme-arcade .arcade-sunset-art{display:none;position:absolute;z-index:0;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90vw,1100px);height:min(84vh,820px);background:url('assets/arcade-sunset.svg') center center / contain no-repeat;opacity:.76;filter:drop-shadow(0 0 18px #ff42d955)}
+body.theme-arcade .arcade-sunset-art{display:block}
+@media(max-width:850px){.arcade-sunset-art{width:96vw;height:72vh;left:50%;top:48%;opacity:.48}}
+
+/* V18 — Mini arcade games */
+.game-window{z-index:6;min-width:300px;max-width:94vw}
+.game-shell{padding:14px;background:#e8e8e3;color:#20232b;font-family:'IBM Plex Mono',monospace}
+.game-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.game-heading small{font-size:8px;letter-spacing:2px;color:#7a7187}
+.game-heading h2{font-size:23px;letter-spacing:3px;margin:3px 0 0;font-family:'IBM Plex Mono',monospace}
+.game-score{text-align:right;font-size:8px;line-height:1.8;letter-spacing:1px;color:#777}
+.game-score b{font-size:12px;color:#252536}
+#snakeCanvas{display:block;width:min(100%,320px);height:auto;margin:0 auto;border:3px solid #252536;image-rendering:pixelated;box-shadow:0 3px 0 #aaa}
+.game-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+.game-actions span,.game-instruction{font-size:8px;color:#777;letter-spacing:.3px}
+.game-instruction{margin:0 0 9px}
+.mine-board{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;width:min(100%,270px);margin:0 auto;padding:6px;background:#9ba2aa;border:2px solid #626b75}
+.mine-cell{aspect-ratio:1;border:1px solid #66717b;border-top-color:#fff;border-left-color:#fff;background:linear-gradient(145deg,#e7edf1,#aeb9c4);font:bold 13px 'IBM Plex Mono';padding:0;color:#25344a;min-width:0}
+.mine-cell.revealed{background:#d6d9dc;border:1px solid #a4a9ae}.mine-cell[data-n="1"]{color:#2469d4}.mine-cell[data-n="2"]{color:#27824a}.mine-cell[data-n="3"]{color:#d34a42}.mine-cell[data-n="4"]{color:#653ca7}.mine-cell.mine-hit{background:#e65b65;color:#fff}
+.tile-board{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:8px;background:#9a8f83;border-radius:4px;touch-action:pan-y;user-select:none}
+.tile-cell{aspect-ratio:1;display:grid;place-items:center;background:#c9c0b4;border-radius:3px;font:bold clamp(17px,5vw,25px) 'IBM Plex Mono';color:#554e46}
+.tile-cell.v2{background:#eee4da}.tile-cell.v4{background:#ede0c8}.tile-cell.v8{background:#f2b179;color:#fff}.tile-cell.v16{background:#f59563;color:#fff}.tile-cell.v32{background:#f67c5f;color:#fff}.tile-cell.v64{background:#f65e3b;color:#fff}.tile-cell.v128,.tile-cell.v256{background:#edcf72;color:#fff;font-size:20px}.tile-cell.v512,.tile-cell.v1024,.tile-cell.v2048{background:#edc53f;color:#fff;font-size:17px}
+body.theme-arcade .game-shell{background:#211638;color:#f5eaff}.theme-arcade .game-heading small,.theme-arcade .game-instruction,.theme-arcade .game-actions span{color:#c7a8df}.theme-arcade .game-score{color:#c7a8df}.theme-arcade .game-score b{color:#fff}.theme-arcade .game-window .titlebar{background:linear-gradient(90deg,#4a1c70,#25143e);color:#fff;text-shadow:0 0 7px #ff5ddc}
+body.theme-galaxy .game-shell{background:linear-gradient(145deg,#333052,#252440);color:#f3edff}.theme-galaxy .game-heading small,.theme-galaxy .game-instruction,.theme-galaxy .game-actions span,.theme-galaxy .game-score{color:#c9bfea}.theme-galaxy .game-score b{color:#fff}.theme-galaxy .mine-board{background:#514b70;border-color:#9388b8}.theme-galaxy .mine-cell{background:linear-gradient(145deg,#77709a,#454060);border-color:#393451;color:#fff}.theme-galaxy .mine-cell.revealed{background:#282642}.theme-galaxy .tile-board{background:#17172b}
+body.theme-rain .game-shell{background:linear-gradient(145deg,#f5f5f5,#d0d0d0);color:#222}.theme-rain .game-heading small,.theme-rain .game-instruction,.theme-rain .game-actions span,.theme-rain .game-score{color:#555}.theme-rain .game-score b{color:#111}
+@media(max-width:700px){.game-window{left:3%!important;top:120px!important;width:94%!important}.game-shell{padding:10px}}
+
+/* Personal music library */
+.music-library{padding:18px;background:#e8e8e8;color:#24212a;max-height:76vh;overflow:auto}
+.music-library-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.music-library-head small,.now-playing>small{font-size:9px;letter-spacing:2px;color:#786b83;font-weight:800}
+.music-library-head h2{font-size:25px;letter-spacing:2px;margin:3px 0}
+.music-library-head p{font-size:11px;color:#6d6872;margin:0}
+.music-add{white-space:nowrap;align-self:center}
+.music-player-panel{display:flex;align-items:center;gap:20px;padding:17px;background:#d3cbdc;border:1px solid #b6a9c2}
+.music-player-panel .vinyl{flex:0 0 112px;width:112px;height:112px;font-size:34px;border:7px solid #9d8da9}
+.vinyl.spinning{animation:vinyl-spin 5s linear infinite}
+@keyframes vinyl-spin{to{transform:rotate(360deg)}}
+.now-playing{min-width:0;flex:1}.now-playing b,.now-playing>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.now-playing b{font-size:14px;margin:5px 0}.now-playing>span{font-size:10px;color:#716b77}
+#musicSeek{width:100%;margin:12px 0 0;accent-color:#795b91;cursor:pointer}.music-time{display:flex;justify-content:space-between;font-size:9px;color:#655d6b}
+.music-controls{display:flex;align-items:center;gap:8px;margin-top:8px}.music-controls button{border:1px solid #96879f;background:#eee8f2;color:#33283c;padding:6px 11px;cursor:pointer;font-weight:bold}.music-controls .music-play{border-radius:50%;width:34px;height:34px;background:#40334d;color:white}.music-controls button.active{background:#a98bc0;color:white}
+.music-list-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;font-size:10px;letter-spacing:1.5px}.music-list-head span{color:#777;font-size:9px}
+.music-drop{border:1px dashed #9e91a7;text-align:center;padding:10px;font-size:9px;letter-spacing:1px;color:#746b7b;margin-bottom:8px}.music-drop.drag-over{background:#d9c9e6;border-color:#74538e}
+.music-track-list{display:flex;flex-direction:column;gap:5px}.music-track{display:flex;align-items:center;gap:12px;padding:9px 10px;background:#f8f6f9;border:1px solid #d5ced9;cursor:pointer;min-width:0}.music-track:hover,.music-track.playing{background:#e2d7eb;border-color:#a48ab8}.track-number{width:24px;text-align:center;font-size:10px;color:#80758a}.track-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.track-info b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track-info small{font-size:8px;color:#817987}.track-play{font-size:11px;color:#71528a}.track-remove{border:0;background:transparent;color:#9a7581;font-size:18px;cursor:pointer;padding:0 5px}.track-remove:hover{color:#d33}.music-empty{display:flex;align-items:center;flex-direction:column;gap:6px;padding:24px 10px;color:#777}.music-empty-note{font-size:28px}.music-empty b{font-size:12px;color:#504958}.music-empty span:last-child{font-size:10px;text-align:center}
+body.theme-arcade .music-library{background:#171326;color:#f5eaff}body.theme-arcade .music-player-panel{background:#2b2040;border-color:#6b4c91}body.theme-arcade .music-track{background:#211a30;border-color:#49375f;color:#f5eaff}body.theme-arcade .music-track:hover,body.theme-arcade .music-track.playing{background:#39244e;border-color:#bd72e7}body.theme-arcade .music-drop{border-color:#8964ad;color:#d0b4e9}body.theme-arcade .music-empty b{color:#f5eaff}body.theme-arcade .music-controls button{background:#382b4b;color:#f5eaff;border-color:#785c91}body.theme-arcade .music-controls .music-play{background:#d15adf;color:#180e24}
+body.theme-galaxy .music-library{background:#17182c;color:#f0edff}body.theme-galaxy .music-player-panel{background:#292847;border-color:#68628e}body.theme-galaxy .music-track{background:#22223a;border-color:#4a496d;color:#f0edff}body.theme-galaxy .music-track:hover,body.theme-galaxy .music-track.playing{background:#343052;border-color:#9990d5}body.theme-galaxy .music-empty b{color:#f0edff}body.theme-galaxy .music-controls button{background:#34334f;color:#f0edff;border-color:#6a668d}body.theme-galaxy .music-controls .music-play{background:#8c82c9;color:white}
+body.theme-rain .music-library{background:#e3e3e3;color:#222}body.theme-rain .music-player-panel{background:#c9c9c9;border-color:#aaa}body.theme-rain .music-track{background:#f4f4f4;border-color:#ccc;color:#222}body.theme-rain .music-track:hover,body.theme-rain .music-track.playing{background:#ddd;border-color:#888}
+@media(max-width:600px){.music-library{padding:12px}.music-library-head{flex-direction:column}.music-add{align-self:flex-start}.music-player-panel{gap:12px;padding:12px}.music-player-panel .vinyl{flex-basis:76px;width:76px;height:76px;font-size:24px}.music-controls{gap:5px}.music-controls button{padding:5px 8px}.music-library-head h2{font-size:21px}}
+
+/* V20 game input fixes: clear touch controls and accessible tap targets */
+.mine-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 9px;max-width:282px;flex-wrap:wrap}
+.mine-tools span{font-size:8px;color:#777}
+.mine-cell{cursor:pointer;min-height:25px;touch-action:manipulation;user-select:none}
+.mine-cell:disabled{opacity:1;cursor:default}
+.tile-board{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,300px);margin:0 auto;touch-action:none}
+.tile-pad{display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,34px);gap:4px;justify-content:center;margin:10px auto 2px}
+.tile-pad button{border:1px solid #6d6275;background:linear-gradient(#fff,#b8b0c2);color:#30283b;font:bold 15px 'IBM Plex Mono';border-radius:3px;cursor:pointer;touch-action:manipulation}
+.tile-pad button:active{transform:translateY(1px);background:#d7c5e8}
+body.theme-arcade .mine-tools span,body.theme-galaxy .mine-tools span{color:#d2c4e7}
+body.theme-arcade .tile-pad button,body.theme-galaxy .tile-pad button{background:linear-gradient(#55406f,#302343);border-color:#a88ac8;color:#fff}
+
+/* V20 game input fixes: clear touch controls and accessible tap targets */
+.mine-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 9px;max-width:282px;flex-wrap:wrap}
+.mine-tools span{font-size:8px;color:#777}
+.mine-cell{cursor:pointer;min-height:25px;touch-action:manipulation;user-select:none}
+.mine-cell:disabled{opacity:1;cursor:default}
+.tile-board{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,300px);margin:0 auto;touch-action:none}
+.tile-pad{display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,34px);gap:4px;justify-content:center;margin:10px auto 2px}
+.tile-pad button{border:1px solid #6d6275;background:linear-gradient(#fff,#b8b0c2);color:#30283b;font:bold 15px 'IBM Plex Mono';border-radius:3px;cursor:pointer;touch-action:manipulation}
+.tile-pad button:active{transform:translateY(1px);background:#d7c5e8}
+body.theme-arcade .mine-tools span,body.theme-galaxy .mine-tools span{color:#d2c4e7}
+body.theme-arcade .tile-pad button,body.theme-galaxy .tile-pad button{background:linear-gradient(#55406f,#302343);border-color:#a88ac8;color:#fff}
+
+body.theme-arcade .visitor-name-input{border-color:#ff62df99;background:#090313dd}body.theme-arcade .visitor-name-input:focus{border-color:#65f5ff;box-shadow:0 0 16px #0ff6}
+body.theme-galaxy .visitor-name-input{border-color:#aaa0ff99;background:#08091add}
+body.theme-rain .visitor-name-input{border-color:#506d7a;background:#e8f0f2;color:#102b3b}
+@media(max-width:600px){.desktop-note#desktopWelcome{top:34px;right:10px;max-width:160px;font-size:7px;padding:6px 8px}.visitor-name-input{padding:12px}}
+
+
+/* V24 — welcome badge follows the active desktop atmosphere */
+body.theme-arcade .desktop-note#desktopWelcome{
+  border-color:#ff62dfaa;background:linear-gradient(135deg,#210b35ee,#10071fee);
+  color:#ffe2fb;text-shadow:0 0 9px #f0c;box-shadow:0 0 16px #f0c4, inset 0 0 12px #ff4bd511;
+}
+body.theme-arcade .desktop-note#desktopWelcome span{color:#d8a8ed}
+body.theme-galaxy .desktop-note#desktopWelcome{
+  border-color:#a99affaa;background:linear-gradient(135deg,#17132fee,#080d20ee);
+  color:#e7e2ff;text-shadow:0 0 9px #a88aff;box-shadow:0 0 18px #9278ff44,inset 0 0 12px #a88aff12;
+}
+body.theme-galaxy .desktop-note#desktopWelcome span{color:#bdb5ed}
+body.theme-rain .desktop-note#desktopWelcome{
+  border-color:#a8c6d0aa;background:linear-gradient(135deg,#172630ee,#08131bee);
+  color:#e5f4f7;text-shadow:0 0 8px #83b9ca;box-shadow:0 0 16px #75b8d233,inset 0 0 12px #d8f4ff0b;
+}
+body.theme-rain .desktop-note#desktopWelcome span{color:#a9c5cf}
+
+
+/* JP.OS — rotating personal notes in the Contact window */
+.jp-note{
+  margin:0 0 18px;
+  padding:15px 16px 13px;
+  border:1px solid rgba(164,125,255,.55);
+  border-left:3px solid #c18bff;
+  border-radius:8px;
+  background:linear-gradient(135deg,rgba(132,91,205,.14),rgba(255,255,255,.035));
+  box-shadow:0 5px 18px rgba(80,45,140,.12);
+}
+.jp-note>small{display:block;font-size:8px;letter-spacing:2px;opacity:.72;margin-bottom:9px}
+.jp-note p{font-size:13px;line-height:1.65;margin:0 0 10px}
+.jp-note span{display:block;text-align:right;font-size:10px;letter-spacing:1px;opacity:.8}
+body.theme-arcade .jp-note{border-color:#f47ad8;border-left-color:#ff8ce8;background:linear-gradient(135deg,rgba(209,62,178,.18),rgba(78,55,160,.12));box-shadow:0 5px 20px #ec54d522}
+body.theme-galaxy .jp-note{border-color:#8f83e8;border-left-color:#b9a7ff;background:linear-gradient(135deg,rgba(85,77,160,.24),rgba(53,91,145,.13));box-shadow:0 5px 20px #8e80ff22}
+body.theme-rain .jp-note{border-color:#777;border-left-color:#eee;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(0,0,0,.04));box-shadow:0 5px 20px #0002}
+
+.kind-words-signoff{margin:18px 0 2px;text-align:right;font-size:10px;letter-spacing:.5px;opacity:.72;font-style:italic}
+.jp-note{padding:18px 18px 16px}
+.jp-note p{font-size:14px;line-height:1.85;overflow-wrap:anywhere}
+
+/* V29: restore the clickable picture picker while keeping the current theme. */
+.upload{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;white-space:nowrap;transition:transform .15s,filter .15s}
+.upload:hover{filter:brightness(1.18);transform:translateY(-1px)}
+.upload:active{transform:translateY(1px)}
+.upload input{display:none}
+body.theme-arcade .upload{color:#f8eaff;background:linear-gradient(135deg,#40205b,#211331);border:1px solid #d45adf;box-shadow:0 0 10px #9a39ad55}
+body.theme-galaxy .upload{color:#f2edff;background:linear-gradient(135deg,#343052,#1b1b35);border:1px solid #9c83d9}
+
+/* V31: controlled resize grip; window contents reflow instead of becoming one large scroll box. */
+.window{display:none;flex-direction:column;overflow:hidden;min-width:250px;min-height:170px;max-width:calc(100vw - 16px);max-height:calc(100vh - 58px);box-sizing:border-box}
+.window[style*="display: block"]{display:flex!important}
+.window>.titlebar{flex:0 0 27px;box-sizing:border-box}
+.window>.paper-content,.window>.music-library,.window>.explorer,.window>.sketch-content,.window>.profile-card,.window>.community-content{min-width:0;min-height:0;box-sizing:border-box}
+.window>.paper-content{flex:1;overflow:auto}
+.window>.explorer{height:auto;flex:1;overflow:hidden}
+.window>.explorer>.gallery-pane{min-width:0;min-height:0}
+.window .resize-grip{position:absolute;right:1px;bottom:1px;width:17px;height:17px;z-index:20;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 0 48%,#e8c8f2 49% 54%,transparent 55% 66%,#e8c8f2 67% 72%,transparent 73%);opacity:.85}
+.window .resize-grip:hover{filter:brightness(1.5);opacity:1}
+.window.resizing{user-select:none;transition:none!important;animation:none!important}
+.window.maximized{resize:none;max-width:none;max-height:none;overflow:hidden}
+@media(max-width:850px){.window{max-width:94vw;max-height:calc(100vh - 70px);min-width:220px}.window>.explorer{min-height:260px}.window.maximized{max-width:none;max-height:none}}
+
+
+/* V32: Windows-style eight-direction resize borders and corner handles. */
+.window{overflow:hidden;box-sizing:border-box;min-width:250px;min-height:170px;max-width:calc(100vw - 12px);max-height:calc(100vh - 42px)}
+.window .resize-handle{position:absolute;z-index:30;display:block;touch-action:none;user-select:none;background:transparent}
+.window .resize-n,.window .resize-s{left:10px;right:10px;height:7px;cursor:ns-resize}
+.window .resize-n{top:-1px}.window .resize-s{bottom:-1px}
+.window .resize-e,.window .resize-w{top:10px;bottom:10px;width:7px;cursor:ew-resize}
+.window .resize-e{right:-1px}.window .resize-w{left:-1px}
+.window .resize-ne,.window .resize-nw,.window .resize-se,.window .resize-sw{width:13px;height:13px;z-index:31}
+.window .resize-ne{right:-1px;top:-1px;cursor:nesw-resize}
+.window .resize-nw{left:-1px;top:-1px;cursor:nwse-resize}
+.window .resize-se{right:-1px;bottom:-1px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 0 42%,#e8c8f2 43% 49%,transparent 50% 62%,#e8c8f2 63% 69%,transparent 70%)}
+.window .resize-sw{left:-1px;bottom:-1px;cursor:nesw-resize}
+.window.resizing{user-select:none;transition:none!important;animation:none!important}
+.window.maximized .resize-handle{display:none}
+@media(max-width:850px){.window{max-width:calc(100vw - 12px);max-height:calc(100vh - 42px)}}
+
+/* V33: make the eight resize hit-zones reachable on EVERY desktop window.
+   Handles sit inside the border so overflow clipping cannot hide them. */
+.window{position:absolute!important;overflow:hidden!important;box-sizing:border-box!important}
+.window .resize-handle{position:absolute;display:block;z-index:100;touch-action:none;user-select:none;background:transparent;pointer-events:auto}
+.window .resize-n,.window .resize-s{left:12px;right:12px;height:9px}
+.window .resize-n{top:0;cursor:ns-resize}
+.window .resize-s{bottom:0;cursor:ns-resize}
+.window .resize-e,.window .resize-w{top:12px;bottom:12px;width:9px}
+.window .resize-e{right:0;cursor:ew-resize}
+.window .resize-w{left:0;cursor:ew-resize}
+.window .resize-ne,.window .resize-nw,.window .resize-se,.window .resize-sw{width:16px;height:16px;z-index:101}
+.window .resize-ne{right:0;top:0;cursor:nesw-resize}
+.window .resize-nw{left:0;top:0;cursor:nwse-resize}
+.window .resize-se{right:0;bottom:0;cursor:nwse-resize;background:linear-gradient(135deg,transparent 0 42%,#e8c8f2 43% 49%,transparent 50% 62%,#e8c8f2 63% 69%,transparent 70%)}
+.window .resize-sw{left:0;bottom:0;cursor:nesw-resize}
+.window.maximized .resize-handle{display:none!important;pointer-events:none}
+.window.minimized .resize-handle{display:none!important;pointer-events:none}
+
+/* V34 — make each app's CONTENT resize with its window, not just its frame. */
+.window{display:none;flex-direction:column;min-width:250px;min-height:170px;max-width:calc(100vw - 16px);max-height:calc(100vh - 58px);overflow:hidden;box-sizing:border-box}
+.window[style*="display: block"]{display:flex!important}
+.window>.titlebar{flex:0 0 27px;min-height:27px}
+.window>.toolbar,.window>.menu-row,.window>.address-row,.window>.window-toolbar{flex:0 0 auto}
+.sketch-window>.sketch-area{flex:1 1 auto;min-height:100px;height:auto;min-width:0;overflow:hidden}
+.sketch-window .tool-palette{flex:0 0 58px}
+.sketch-window .sketch-area canvas{display:block;flex:1 1 auto;min-width:0;min-height:0;width:calc(100% - 85px);height:calc(100% - 24px);object-fit:fill}
+.profile-window>.profile-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;box-sizing:border-box;overflow:auto}
+.profile-window .profile-inner{flex:1 0 auto;align-items:center}
+.profile-window .profile-stars{margin-top:auto}
+.community-window>.feed{flex:1 1 auto;min-height:80px;height:auto;overflow:auto}
+.music-window>.music-library{flex:1 1 auto;min-height:0;overflow:auto}
+.game-window>.game-shell{flex:1 1 auto;min-height:0;overflow:auto}
+.about-window>.paper-content,.contact-window>.paper-content{flex:1 1 auto;min-height:0;overflow:auto}
+.works-window>.explorer{flex:1 1 auto;min-height:0;height:auto;overflow:hidden}
+.works-window .folder-side{overflow:auto}
+.works-window .gallery-pane{overflow:auto;min-height:0}
+.window .resize-handle{position:absolute;z-index:200;display:block;touch-action:none;user-select:none;background:transparent;pointer-events:auto}
+.window .resize-n,.window .resize-s{left:10px;right:10px;height:10px}
+.window .resize-n{top:0;cursor:ns-resize}.window .resize-s{bottom:0;cursor:ns-resize}
+.window .resize-e,.window .resize-w{top:10px;bottom:10px;width:10px}
+.window .resize-e{right:0;cursor:ew-resize}.window .resize-w{left:0;cursor:ew-resize}
+.window .resize-ne,.window .resize-nw,.window .resize-se,.window .resize-sw{width:17px;height:17px;z-index:201}
+.window .resize-ne{right:0;top:0;cursor:nesw-resize}.window .resize-nw{left:0;top:0;cursor:nwse-resize}
+.window .resize-se{right:0;bottom:0;cursor:nwse-resize;background:linear-gradient(135deg,transparent 0 42%,#e8c8f2 43% 49%,transparent 50% 62%,#e8c8f2 63% 69%,transparent 70%)}
+.window .resize-sw{left:0;bottom:0;cursor:nesw-resize}
+.window.maximized .resize-handle,.window.minimized .resize-handle{display:none!important;pointer-events:none}
+
+
+/* V35: title-bar controls must sit above resize hit areas. */
+.window>.titlebar{
+  position:relative;
+  z-index:220!important;
+  min-height:30px;
+  height:30px;
+  padding-right:7px;
+  box-sizing:border-box;
+}
+.window>.titlebar .win-controls{
+  position:relative;
+  z-index:230!important;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex:0 0 auto;
+  pointer-events:auto!important;
+}
+.window>.titlebar .win-controls button{
+  position:relative;
+  z-index:231!important;
+  width:21px;
+  height:20px;
+  min-width:21px;
+  min-height:20px;
+  border-radius:2px;
+  padding:0;
+  margin:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+  font-size:13px;
+  cursor:pointer;
+  pointer-events:auto!important;
+  touch-action:manipulation;
+}
+.window>.titlebar .win-controls button:hover{filter:brightness(1.18);transform:translateY(-1px)}
+.window>.titlebar .win-controls button:active{transform:translateY(0);filter:brightness(.92)}
+/* Keep the top resize strip away from the title-bar buttons. */
+.window .resize-n{left:10px;right:58px;height:5px;top:0;z-index:205}
+.window .resize-ne{width:9px;height:9px;right:0;top:0;z-index:205}
+.window .resize-nw{width:12px;height:12px;left:0;top:0;z-index:205}
+/* The titlebar is the top interaction layer; side and bottom resize zones
+   remain accessible without covering the three window-control buttons. */
+.window .resize-e,.window .resize-w{z-index:200}
+.window .resize-s,.window .resize-se,.window .resize-sw{z-index:200}
+
+
+/* V36: restore top-edge resizing without blocking the title-bar controls.
+   The thin top strip is above the draggable titlebar, while the three
+   controls retain the highest hit-test priority. */
+.window .resize-n{
+  left:12px!important;
+  right:12px!important;
+  top:0!important;
+  height:6px!important;
+  z-index:221!important;
+  cursor:ns-resize!important;
+}
+.window .resize-ne,
+.window .resize-nw{
+  top:0!important;
+  width:12px!important;
+  height:12px!important;
+  z-index:222!important;
+}
+.window>.titlebar{
+  position:relative;
+  z-index:220!important;
+}
+.window>.titlebar .win-controls{
+  position:relative;
+  z-index:230!important;
+}
+.window>.titlebar .win-controls button{
+  position:relative;
+  z-index:231!important;
+}
+
+
+/* V38: in-player MP4 video mode and a comfortable, adjustable volume. */
+.music-player-panel .music-video{
+  display:block;
+  flex:0 1 46%;
+  width:46%;
+  max-width:420px;
+  max-height:250px;
+  min-width:150px;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  background:#080710;
+  border:1px solid #9a7cac;
+  box-shadow:0 0 0 3px #24182f;
+}
+.music-player-panel .music-video[hidden]{display:none!important}
+.music-player-panel .vinyl[hidden]{display:none!important}
+.music-volume{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:10px;
+  font-size:9px;
+  letter-spacing:1px;
+  color:#6f6478;
+}
+.music-volume label{flex:0 0 auto}
+.music-volume input{width:min(150px,45%);accent-color:#b44fc8;cursor:pointer}
+.music-volume span{min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:650px){
+  .music-player-panel{flex-wrap:wrap}
+  .music-player-panel .music-video{flex:1 1 100%;width:100%;max-width:none;max-height:220px}
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JP.OS — Personal Archive</title><link rel="stylesheet" href="style.css?v=24">
+</head>
+<body class="booting">
+<div class="boot-screen" id="bootScreen">
+  <div class="boot-scanlines"></div>
+  <div class="boot-panel">
+    <div class="boot-topline"><span>PERSONAL ARCHIVE SYSTEM</span><span>SYS. 02.07</span></div>
+    <div class="boot-emblem">◈</div>
+    <p class="boot-kicker">WELCOME TO</p>
+    <h1>JP<span>.OS</span></h1>
+    <p class="boot-subtitle">A little corner of the internet, made of memories.</p>
+    <div class="boot-divider"><i></i><span>CHOOSE YOUR ATMOSPHERE</span><i></i></div>
+    <div class="boot-themes">
+      <button data-boot-theme="arcade">▣ <span>ARCADE</span></button>
+      <button data-boot-theme="galaxy">✦ <span>GALAXY</span></button>
+      <button data-boot-theme="rain">◐ <span>MONO</span></button>
+    </div>
+    <label class="visitor-name-label" for="visitorName">YOUR NAME / USER ID</label>
+    <input id="visitorName" class="visitor-name-input" type="text" maxlength="24" autocomplete="nickname" placeholder="Enter your name..." />
+    <button class="enter-button" id="enterDesktop"><span>ENTER THE ARCHIVE</span><b>↗</b></button>
+    <div class="boot-footer"><span>PRESS ENTER TO CONTINUE</span><span>© 2026 — JP.OS</span></div>
+  </div>
+  <div class="boot-corner boot-corner-left">[ SYSTEM READY ]<br>MEMORY MOUNTED ✓</div>
+  <div class="boot-corner boot-corner-right">EST. IN YOUR OWN LITTLE WORLD<br>PLEASE ENJOY YOUR STAY ✧</div>
+</div>
+<div class="system-bar">
+  <div class="brand">◈ JP.OS <span>[2.0]</span></div>
+  <nav class="system-menu">
+    <button data-open="homeWin">Desktop</button><button data-open="worksWin">Window</button>
+    <button data-open="aboutWin">About</button><button data-open="sketchWin">Sketchbook</button>
+  </nav>
+  <div class="theme-switcher" aria-label="Choose desktop theme">
+    <span>THEME</span><button data-theme="arcade">▣ ARCADE</button><button data-theme="galaxy">✦ GALAXY</button><button data-theme="rain">◐ MONO</button>
+  </div>
+  <div class="system-status"><i></i> SYSTEM ONLINE <span id="clock">00:00</span></div>
+</div>
+<main class="desktop" id="desktop">
+  <div class="desktop-note" id="desktopWelcome">PERSONAL WEB SPACE <span>NO. 07 / 2026</span></div><div class="ambient-orbit orbit-one">✧</div><div class="ambient-orbit orbit-two">✦</div><div class="terminal-label">JP_OS [2.0]<br>&gt;&gt; mount /home/jp<br>&gt;&gt; opening personal archive<span class="cursor">_</span></div>
+  <div class="arcade-sunset-art" aria-hidden="true"></div>
+  <div class="constellation-art" id="constellationArt" aria-hidden="true"></div>
+  <div class="desktop-sticker sticker-a">✧<small>KEEP<br>CREATING</small></div><div class="desktop-sticker sticker-b">♡<small>MADE<br>WITH CARE</small></div><div class="side-code">FIG. 01<br>ASCII / CHAIN<br><br>[ J / OS ]</div>
+  <div class="app-launcher" aria-label="Desktop applications">
+    <button class="app-icon" data-open="homeWin"><span>🪪</span><small>My Profile</small></button>
+    <button class="app-icon" data-open="worksWin"><span>📁</span><small>My Works</small></button>
+    <button class="app-icon" data-open="aboutWin"><span>ⓘ</span><small>About Me</small></button>
+    <button class="app-icon" data-open="sketchWin"><span>🖌️</span><small>Sketchbook</small></button>
+    <button class="app-icon" data-open="communityWin"><span>👥</span><small>Community</small></button>
+    <button class="app-icon" data-open="musicWin"><span>♫</span><small>Music Player</small></button>
+    <button class="app-icon" data-open="contactWin"><span>♡</span><small>Kind Words</small></button>
+    <button class="app-icon game-shortcut" data-open="snakeWin"><span>🐍</span><small>Snake</small></button>
+    <button class="app-icon game-shortcut" data-open="minesWin"><span>💣</span><small>Minesweeper</small></button>
+    <button class="app-icon game-shortcut" data-open="2048Win"><span>🔢</span><small>2048</small></button>
+  </div>
+  <div class="desktop-hint">CLICK AN APP TO OPEN <span>✧</span></div>
+
+  <section class="window profile-window" id="homeWin" style="left:1%;top:5%;width:360px">
+    <header class="titlebar"><span>🪪 profile.exe — Personal ID</span><div class="win-controls"><button class="min">_</button><button class="max">□</button><button class="close">×</button></div></header>
+    <div class="profile-card">
+      <div class="chain">⌁ ✧ ◇ ♡ ✦</div><div class="id-hole"></div><div class="profile-inner">
+        <div class="avatar"><img src="assets/avatar.svg" alt="Profile artwork"></div>
+        <div class="profile-copy"><small>CH / JP</small><h1>J.P</h1><p>杰瑞</p><hr><span>Illustration major</span><hr><span>Freelance artist</span><hr><div class="profile-links"><a href="#contact" data-open="contactWin">Contact</a><a href="#works" data-open="worksWin">Works ↗</a></div></div>
+      </div>
+      <div class="profile-stars">✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦</div><div class="id-footer"><span>PERSONAL ARCHIVE CARD</span><span>NO. 0007</span></div>
+    </div>
+  </section>
+
+  <section class="window community-window" id="communityWin" style="right:8%;top:2%;width:245px">
+    <header class="titlebar"><span>👥 community.exe — Recent</span><div class="win-controls"><button class="min">_</button><button class="max">□</button><button class="close">×</button></div></header>
+    <div class="window-toolbar"><b>COMMUNITY ARCHIVE</b><button id="refreshFeed">↻ Refresh</button><button id="pauseFeed">Ⅱ Pause feed</button></div>
+    <div class="feed" id="feed"><article><img src="assets/art-04.svg"><b>New illustration</b><small>uploaded just now · #artwork</small></article><article><img src="assets/art-08.svg"><b>Sketchbook update</b><small>yesterday · #wip</small></article><article><img src="assets/art-02.svg"><b>Colour study</b><small>3 days ago · #study</small></article></div>
+  </section>
+
+  <section class="window sketch-window" id="sketchWin" style="left:-1%;top:43%;width:690px">
+    <header class="titlebar"><span>🖌 receipt.exe — Receipt Sketchbook</span><div class="win-controls"><button class="min">_</button><button class="max">□</button><button class="close">×</button></div></header>
+    <div class="toolbar"><button id="undoDraw">↶ Undo</button><button id="clearDraw">⌫ Clear</button><label>Brush <input id="brushSize" type="range" min="1" max="24" value="4"></label><input id="brushColor" type="color" value="#222222"><button id="saveSketch">▣ Save PNG</button></div>
+    <div class="sketch-area"><aside class="tool-palette"><button class="tool active" data-tool="pen">✎</button><button class="tool" data-tool="eraser">▱</button><button class="tool" data-tool="line">╱</button><button class="tool" data-tool="dot">⁙</button><small>TOOLS</small></aside><canvas id="sketchCanvas" width="900" height="520"></canvas></div>
+  </section>
+
+  <section class="window works-window" id="worksWin" style="left:21%;top:40%;width:min(76%,1280px)">
+    <header class="titlebar"><span>📁 My Works</span><div class="win-controls"><button class="min">_</button><button class="max">□</button><button class="close">×</button></div></header>
+    <div class="menu-row"><button>File</button><button>Edit</button><button>View</button><button>Favorites</button><button>Help</button></div>
+    <div class="address-row"><span>◀</span><span>▶</span><b>Address</b><code>T:\My works\All artwork</code><span>⌄</span></div>
+    <div class="explorer">
+      <aside class="folder-side"><b>FOLDERS</b><button class="folder active">▣ All artwork</button><button class="folder" data-filter="Illustration">▧ Illustration</button><button class="folder" data-filter="Random">▧ Random pics</button><button class="folder" data-filter="Background">▧ Backgrounds</button><button class="folder" data-filter="Animation">▧ Animation</button><hr><b>SHORTCUTS</b><button data-open="sketchWin">🖉 Sketchbook</button><button data-open="contactWin">✉ Contact</button><button data-open="communityWin">▧ Archive</button></aside>
+      <div class="gallery-pane"><div class="gallery-head"><div><small>JP.OS PUBLIC ARCHIVE / INDEX 001</small><h2>SELECTED WORKS</h2><p class="gallery-subtitle">Photos and artwork shared with everyone who visits.</p></div><label class="upload">＋ ADD PICTURES<input type="file" id="imageUpload" accept="image/*" multiple hidden></label></div><div class="art-grid" id="artGrid"></div></div>
+    </div>
+  </section>
+
+  <section class="window about-window" id="aboutWin" style="left:38%;top:17%;width:390px">
+    <header class="titlebar"><span>ⓘ about.exe — Read me</span><div class="win-controls"><button class="min">_</button><button class="max">□</button><button class="close">×</button></div></header>
+    <div class="paper-content"><small>PERSONAL FILE / 0001</small><h2>A little world<br>on the internet.</h2><p>Hello! I'm an illustrator who collects small moments, colours, music and unfinished ideas.</p><p>This archive is a digital room for things I make and things I love.</p><div class="stamp">EST.<br>20XX</div></div>
+  </section>
+
+  <section class="window contact-window" id="contactWin" style="left:48%;top:24%;width:330px">
+    <header class="titlebar"><span>♡ kind-words.exe</span><div class="win-controls"><button class="min">_</button><button class="max">□</button><button class="close">×</button></div></header>
+    <div class="paper-content">
+      <div class="jp-note">
+        <small>A LITTLE NOTE FOR YOU · 给你的一句话</small>
+        <p id="jpBlessing">May today bring you something worth smiling about.</p>
+        <span>— from JP ♡</span>
+      </div>
+      <p class="kind-words-signoff">A small wish, from my corner to yours.</p></div>
+  </section>
+
+  <section class="window music-window" id="musicWin" style="left:27%;top:12%;width:min(680px,90vw)">
+    <header class="titlebar"><span>♫ music.exe — Personal Music Library</span><div class="win-controls"><button class="min">_</button><button class="max">□</button><button class="close">×</button></div></header>
+    <div class="music-library">
+      <div class="music-library-head"><div><small>JP.OS PUBLIC LIBRARY</small><h2>MY MUSIC</h2><p>Shared songs from the music folder — everyone who visits can listen.</p></div><label class="classic-button music-add">＋ ADD LOCAL SONGS (PRIVATE)<input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac,.mp4,.m4v" multiple hidden></label></div>
+      <div class="music-player-panel"><div class="vinyl" id="vinylDisc">♫</div><video id="musicVideo" class="music-video" playsinline preload="metadata" hidden></video><div class="now-playing"><small>NOW PLAYING</small><b id="songName">NO TRACK SELECTED</b><span id="songArtist">Choose a song from your library</span><input id="musicSeek" type="range" min="0" max="100" value="0" aria-label="Track progress"><div class="music-time"><span id="musicCurrent">0:00</span><span id="musicDuration">0:00</span></div><div class="music-controls"><button id="musicPrev" title="Previous">|◀</button><button id="toggleAudio" class="music-play" title="Play or pause">▶</button><button id="musicNext" title="Next">▶|</button><button id="musicShuffle" title="Shuffle">⤨</button></div><div class="music-volume"><label for="musicVolume">VOLUME</label><input id="musicVolume" type="range" min="0" max="100" value="35" aria-label="Volume"><span id="musicVolumeValue">35%</span></div></div></div>
+      <div class="music-list-head"><b>PLAYLIST</b><span id="musicCount">0 TRACKS</span></div><div class="music-drop" id="musicDrop">PUBLIC SONGS LOAD FROM THE /music FOLDER</div><div class="music-track-list" id="musicTrackList"><div class="music-empty">♫<b>Your music library is empty</b><span>Add MP3, WAV, M4A and other audio files to get started.</span></div></div>
+      <audio id="audio"></audio>
+    </div>
+  </section>
+  <section class="window game-window" id="snakeWin" style="left:34%;top:12%;width:390px">
+    <header class="titlebar"><span>🐍 snake.exe — Arcade classic</span><div class="win-controls"><button class="min">_</button><button class="max">□</button><button class="close">×</button></div></header>
+    <div class="game-shell"><div class="game-heading"><div><small>PIXEL ARCADE / 001</small><h2>SNAKE</h2></div><div class="game-score">SCORE <b id="snakeScore">0</b><br>BEST <b id="snakeBest">0</b></div></div><canvas id="snakeCanvas" width="320" height="320" aria-label="Snake game board"></canvas><div class="game-actions"><button class="classic-button" id="snakeStart">▶ START / RESTART</button><span id="snakeStatus">Use arrow keys or WASD</span></div></div>
+  </section>
+  <section class="window game-window" id="minesWin" style="left:40%;top:18%;width:350px">
+    <header class="titlebar"><span>💣 mines.exe — Minefield</span><div class="win-controls"><button class="min">_</button><button class="max">□</button><button class="close">×</button></div></header>
+    <div class="game-shell"><div class="game-heading"><div><small>PIXEL ARCADE / 002</small><h2>MINESWEEPER</h2></div><div class="game-score">MINES <b id="mineCount">10</b></div></div><p class="game-instruction">Tap / left click to reveal · Right click or FLAG MODE to mark mines</p><div class="mine-tools"><button class="classic-button" id="mineFlagMode" aria-pressed="false">⚑ FLAG MODE: OFF</button><span id="mineStatus">Find all safe tiles.</span></div><div id="mineBoard" class="mine-board" role="group" aria-label="Minesweeper board"></div><div class="game-actions"><button class="classic-button" id="mineRestart">↻ NEW FIELD</button><span id="mineProgress">0 / 71 SAFE</span></div></div>
+  </section>
+  <section class="window game-window" id="2048Win" style="left:46%;top:23%;width:350px">
+    <header class="titlebar"><span>2048.exe — Number puzzle</span><div class="win-controls"><button class="min">_</button><button class="max">□</button><button class="close">×</button></div></header>
+    <div class="game-shell"><div class="game-heading"><div><small>PIXEL ARCADE / 003</small><h2>2048</h2></div><div class="game-score">SCORE <b id="tileScore">0</b><br>BEST <b id="tileBest">0</b></div></div><p class="game-instruction">Use arrow keys, WASD, swipe, or the direction pad.</p><div id="tileBoard" class="tile-board" role="group" aria-label="2048 game board"></div><div class="tile-pad" aria-label="Move controls"><span></span><button data-tile-move="up" aria-label="Move up">▲</button><span></span><button data-tile-move="left" aria-label="Move left">◀</button><button data-tile-move="down" aria-label="Move down">▼</button><button data-tile-move="right" aria-label="Move right">▶</button></div><div class="game-actions"><button class="classic-button" id="tileRestart">↻ NEW GAME</button><span id="tileStatus">Reach 2048!</span></div></div>
+  </section>
+  <div class="bottom-dock"><button data-open="homeWin">Home</button><button data-open="worksWin">Works</button><button data-open="aboutWin">About</button><button data-open="sketchWin">Sketchbook</button><button data-open="communityWin">Community</button><button data-open="musicWin">Music</button><button data-open="contactWin">Contact</button><span>✧ ARCHIVE // ONLINE // 2026 ✧</span></div>
+  <div class="lightbox" id="lightbox"><button id="lightboxClose">×</button><img id="lightboxImg" alt=""><p id="lightboxCaption"></p></div>
+</main>
+<script src="script.js?v=23"></script>
+<script src="games.js?v=23"></script>
+</body></html>

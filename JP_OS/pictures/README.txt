@@ -1,0 +1,1 @@
+Put public images in this folder (JPG, JPEG, PNG, WEBP, GIF).\nThen add each filename to ../media.json under the pictures array.\nFiles in this folder are served to every visitor when you deploy/upload the website.\n
